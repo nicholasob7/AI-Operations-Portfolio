@@ -1,9 +1,9 @@
 <script lang="ts">
-	import HomeInnerPanel from '$lib/components/home/HomeInnerPanel.svelte';
+	import HomeInnerPanel from '#lib/components/home/HomeInnerPanel.svelte';
 	import {
 		highlightsIndexRoute,
 		homepageHighlightsGatewayCopy
-	} from '$lib/content/highlights';
+	} from '#lib/content/highlights';
 
 	type Props = {
 		navigationReady: boolean;
@@ -19,8 +19,7 @@
 			<p>{homepageHighlightsGatewayCopy}</p>
 			<a
 				aria-disabled={!navigationReady}
-				class:interaction-disabled={!navigationReady}
-				class="cta cta-resume highlights-cta"
+				class={['cta cta-resume highlights-cta', { 'interaction-disabled': !navigationReady }]}
 				href={highlightsIndexRoute}
 				tabindex={navigationReady ? undefined : -1}
 			>

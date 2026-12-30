@@ -1,4 +1,4 @@
-import { sitemapArtifactRoutes, sitemapRoutes, toCanonicalUrl } from '$lib/site';
+import { sitemapArtifactRoutes, sitemapRoutes, toCanonicalUrl } from '#lib/site';
 
 export const prerender = true;
 

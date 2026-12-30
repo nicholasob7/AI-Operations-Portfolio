@@ -29,7 +29,7 @@ export const projectionSelectionGuidance = [
 			'service_desk_foundation',
 			'privileged_access_and_operational_scope'
 		],
-			secondaryEvidenceNodeIds: ['endpoint_remediation']
+			secondaryEvidenceNodeIds: ['endpoint_remediation', 'deployment_investigation']
 	},
 	{
 		projectionId: 'technical_operations',
@@ -59,6 +59,7 @@ export const projectionSelectionGuidance = [
 			coreEvidenceNodeIds: [
 				'endpoint_remediation',
 				'package_redesign',
+				'deployment_investigation',
 				'privileged_access_and_operational_scope',
 				'service_desk_foundation'
 			]
@@ -100,7 +101,7 @@ export const projectionSelectionGuidance = [
 				'ai_governance',
 				'website_publication'
 			],
-		secondaryEvidenceNodeIds: ['privileged_access_and_operational_scope']
+		secondaryEvidenceNodeIds: ['privileged_access_and_operational_scope', 'deployment_investigation']
 	}
 ] satisfies ProjectionSelectionGuidance[];
 

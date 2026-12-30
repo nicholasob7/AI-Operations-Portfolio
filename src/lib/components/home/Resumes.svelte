@@ -1,5 +1,5 @@
 <script lang="ts">
-	import HomeInnerPanel from '$lib/components/home/HomeInnerPanel.svelte';
+	import HomeInnerPanel from '#lib/components/home/HomeInnerPanel.svelte';
 
 	type Props = {
 		navigationReady: boolean;
@@ -17,12 +17,11 @@
 				<strong>AI / Process Improvement</strong>.
 			</p>
 			<p>
-				Resumes on this website come from one canonical source. Evidence stays consistent; role emphasis changes. Built to save you valuable time.
+				Choose a résumé by role. Each version covers the same employment history and highlights different examples.
 			</p>
 			<a
 				aria-disabled={!navigationReady}
-				class:interaction-disabled={!navigationReady}
-				class="cta cta-resume resumes-cta"
+				class={['cta cta-resume resumes-cta', { 'interaction-disabled': !navigationReady }]}
 				href="/resumes"
 				data-sveltekit-preload-code="hover"
 				tabindex={navigationReady ? undefined : -1}

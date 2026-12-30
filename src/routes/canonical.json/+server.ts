@@ -1,4 +1,4 @@
-import { buildCanonical } from '$lib/canonical/build-canonical';
+import { buildCanonical } from '#lib/canonical/build-canonical';
 
 export const prerender = true;
 

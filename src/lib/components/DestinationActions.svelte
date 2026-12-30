@@ -23,7 +23,7 @@
 		requestPortraitIntroReplay,
 		setPortraitIntroHandoff,
 		type PortraitIntroHandoff
-	} from '$lib/portrait-intro';
+	} from '#lib/portrait-intro';
 
 	type Props = {
 		actions: DestinationAction[];

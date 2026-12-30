@@ -9,6 +9,7 @@ export type ResumeSkillGroupId =
 	| 'ai_ops';
 
 export type ResumeProgressionStageId =
+	| 'bnz_service_desk'
 	| 'service_desk_foundation'
 	| 'dedicated_bau_transport'
 	| 'specialist_improvement'
@@ -80,16 +81,30 @@ export const resumeTwitterProfileDisplay = 'x.com/francis_o39763';
 export const resumeTwitterProfileUrl = 'https://x.com/francis_o39763';
 
 export const resumeCurrentEmployment = {
+	role: 'Service Desk Engineer',
+	employer: 'Bank of New Zealand (BNZ)',
+	location: resumeLocation,
+	period: {
+		startLabel: 'July 2026',
+		startIsoMonth: '2026-07',
+		endLabel: 'Present',
+		endIsoMonth: null,
+		isCurrent: true,
+		display: 'July 2026 – Present (fixed-term to April 2027)'
+	}
+} satisfies ResumeCurrentEmployment;
+
+export const resumePreviousEmployment = {
 	role: 'IT Service Desk Analyst',
 	employer: 'NTT DATA',
 	location: 'Wellington, New Zealand',
 	period: {
 		startLabel: 'November 2022',
 		startIsoMonth: '2022-11',
-		endLabel: 'Present',
-		endIsoMonth: null,
-		isCurrent: true,
-		display: 'November 2022 – Present'
+		endLabel: 'June 2026',
+		endIsoMonth: '2026-06',
+		isCurrent: false,
+		display: 'November 2022 – June 2026'
 	}
 } satisfies ResumeCurrentEmployment;
 
@@ -97,33 +112,60 @@ export const resumeCurrentEmploymentRoleLine =
 	formatResumeEmploymentRoleLine(resumeCurrentEmployment);
 export const resumeCurrentEmploymentLocationPeriodLine =
 	formatResumeEmploymentLocationPeriodLine(resumeCurrentEmployment);
+export const resumePreviousEmploymentRoleLine =
+	formatResumeEmploymentRoleLine(resumePreviousEmployment);
+export const resumePreviousEmploymentLocationPeriodLine =
+	formatResumeEmploymentLocationPeriodLine(resumePreviousEmployment);
+
+export const resumeBauClientSupportBullets = [
+	'Support approximately 8,000 BNZ users in a heightened-security banking environment.',
+	'Investigate endpoint and user incidents by checking AI-generated suggestions against logs and reported symptoms.',
+	'Resolve or escalate incidents and requests involving access, devices, applications and Microsoft services.'
+];
+
+export const bnzTechnicalEvidence = [
+	'Investigate device health and application deployment issues in a banking environment serving approximately 8,000 users.',
+	'Traced an Intune repair through detection rules and execution logs. PowerShell returned exit code 0, but the application still failed its functional test.',
+	'Documented the missing completion markers and failed test for the package owner.',
+	'Compared application dependencies and configuration across replacement devices to narrow down possible causes.'
+];
+
+export const bnzProcessEvidence = [
+	'Support approximately 8,000 BNZ users in a heightened-security banking environment.',
+	'Compare past incidents and test AI suggestions against endpoint evidence before recording findings in ServiceNow.',
+	'Structure prompts around known facts, open questions and completed checks to identify the next diagnostic step.',
+	'Correlated reports from several users and recommended assessing a possible service disruption before repeating local fixes.'
+];
+
+export const resumeNttProgressionBullet =
+	'Moved from shared service desk support to dedicated support for a major NZ transport client in late 2023.';
 
 export const resumeInitiativeMetadata = {
 	completed: {
 		id: 'endpoint_remediation',
-		label: 'Endpoint Remediation / Script Fix',
+		label: 'Endpoint Remediation Script',
 		period: {
 			startLabel: 'August 2025',
 			startIsoMonth: '2025-08',
 			endLabel: 'October 2025',
 			endIsoMonth: '2025-10',
 			isCurrent: false,
-			display: 'August–October 2025'
+			display: 'August – October 2025'
 		}
 	},
-	active: {
+	packageRedesign: {
 		id: 'package_redesign',
 		label: 'Package Redesign',
 		period: {
 			startLabel: 'February 2026',
 			startIsoMonth: '2026-02',
-			endLabel: 'Ongoing',
+			endLabel: 'By June 2026',
 			endIsoMonth: null,
-			isCurrent: true,
-			display: 'February 2026 – Ongoing'
+			isCurrent: false,
+			display: 'Started February 2026, validated on a test device by June 2026'
 		}
 	}
-} satisfies Record<'completed' | 'active', ResumeInitiativeMetadata>;
+} satisfies Record<'completed' | 'packageRedesign', ResumeInitiativeMetadata>;
 
 export const resumeContactItems: ResumeContactItem[] = [
 	{
@@ -184,9 +226,8 @@ export const activeProjectCompleted = [
 ];
 
 export const activeProjectActive = [
-	'Rebuilding the enterprise app package from the proven fix.',
+	'Used the validated endpoint fix to redesign the application package.',
 	'Test-device validation is complete.',
-	'Further rollout stages remain.'
 ];
 
 export const delegatedScope = [
@@ -201,6 +242,22 @@ export const delegatedScope = [
 ];
 
 export const progressionStages: ResumeProgressionStage[] = [
+	{
+		id: 'bnz_service_desk',
+		title: 'Service Desk Engineer — Bank of New Zealand (BNZ)',
+		period: {
+			startLabel: 'July 2026',
+			startIsoMonth: '2026-07',
+			endLabel: 'Present',
+			endIsoMonth: null,
+			isCurrent: true,
+			display: 'July 2026 – Present (fixed-term to April 2027)'
+		},
+		items: [
+			...resumeBauClientSupportBullets,
+			'Fixed-term contract running through to April 2027.'
+		]
+	},
 	{
 		id: 'service_desk_foundation',
 		title: 'Service Desk Foundation',
@@ -225,10 +282,10 @@ export const progressionStages: ResumeProgressionStage[] = [
 		period: {
 			startLabel: '2023',
 			startIsoMonth: null,
-			endLabel: 'Present',
-			endIsoMonth: null,
-			isCurrent: true,
-			display: '2023 – Present'
+			endLabel: 'June 2026',
+			endIsoMonth: '2026-06',
+			isCurrent: false,
+			display: '2023 – June 2026'
 		},
 		items: [
 			'Progressed into dedicated BAU support for a major transport-sector client.',
@@ -265,7 +322,7 @@ export const technicalSkills: ResumeSkillGroup[] = [
 		title: 'Identity and access administration',
 		items: [
 			'Active Directory',
-			'Entra ID',
+			'Entra ID (Azure AD)',
 			'security groups',
 			'local admin',
 			'guest accounts',
@@ -376,142 +433,131 @@ export type ItSupportCompactExperienceBlock = {
 };
 
 export const itSupportProfessionalSummary = [
-	'IT Service Desk Analyst at NTT DATA with over three and a half years’ enterprise support experience across incidents, service requests, Microsoft administration, identity/access, endpoint, application, and network issues.',
-	'Dedicated BAU support analyst for a major New Zealand transport-sector client, contributing to 90%+ first-contact resolution through structured troubleshooting, documentation, resolution ownership, and escalation judgment.'
+	'Enterprise service desk analyst specialising in access, incident ownership and user support. At BNZ, I support a banking environment of approximately 8,000 users. At NTT DATA, my team sustained a first-contact resolution rate of 90% or higher.'
 ];
 
 export const itSupportCoreSkillLines = [
 	'Service operations: ServiceNow, Jira Service Management; ITSM, incident/request ownership, escalation, SLA handling',
-	'Microsoft administration: Microsoft 365 admin center, Intune, Entra ID, Exchange; identity, licensing, compliance, endpoint, app, messaging support',
+	'Microsoft administration: Microsoft 365 (M365) admin center, Intune, Entra ID (Azure AD), Exchange Online; identity, licensing, compliance, endpoint, app, messaging support',
 	'Directory/access: Active Directory; account lifecycle, local/admin/privileged/service/shared/external access, security groups',
-	'Endpoint/hardware/network support: Windows troubleshooting, vendor apps, packaged installs, deployments, network troubleshooting, DNS/connectivity diagnosis',
-	'Technical tooling: remote/admin tools, knowledge bases, scripted fixes, PowerShell tooling, AI-assisted troubleshooting/scripting'
+	'Endpoint and network support: Windows 10/11, BitLocker recovery, drivers, packaged applications, DNS and connectivity',
+	'Technical tooling: remote support, knowledge bases, PowerShell scripting, Microsoft 365 Copilot, Atlassian Rovo, GitHub Copilot'
 ];
 
 export const itSupportRelevantExperience: ItSupportCompactExperienceBlock[] = [
 	{
-		stageId: 'service_desk_foundation',
-		titleWithPeriod: 'Service Desk Foundation | November 2022 – late 2023',
+		stageId: 'bnz_service_desk',
+		titleWithPeriod: `${resumeCurrentEmploymentRoleLine} | ${resumeCurrentEmployment.period.display}`,
 		items: [
+			'Manage incidents and requests across Windows, Microsoft 365, identity and access in a heightened-security environment.',
+'Restored application access by checking domain connectivity, Kerberos tickets and the sign-in credentials in use.',
+'Compared reports from several users and recommended escalation when the symptoms suggested a wider disruption.',
+'Keep users informed of specialist ownership and document completed checks so the next team can continue the investigation.'
+]
+},
+{
+stageId: 'dedicated_bau_transport',
+titleWithPeriod: `${resumePreviousEmploymentRoleLine} | ${resumePreviousEmployment.period.display}`,
+		items: [
+			resumeNttProgressionBullet,
+			'Used Atlassian Rovo in Jira Service Management to investigate support tickets.',
 			'Supported users in a 5,000+ user enterprise environment across shared-service support operations.',
 			'Owned incidents and service requests from diagnosis through resolution, documentation, or evidence-based escalation.',
-			'Resolved user, endpoint, application, access, and network issues across remote enterprise support workflows.'
-		]
-	},
-	{
-		stageId: 'dedicated_bau_transport',
-		titleWithPeriod: 'Dedicated BAU Support — Major NZ Transport Client | 2023 – Present',
-		items: [
-			'Progressed into dedicated BAU support for a major transport-sector client.',
-			'Worked in a team sustaining 90%+ first-contact resolution.',
 			'Managed identity, access, and account lifecycle work across Active Directory and Microsoft administration surfaces.',
-			'Analysed endpoint performance and device health issues as part of day-to-day support.'
-		]
-	}
+			'Linked related requests and updated tickets in bulk to reduce repeated work.'
+]
+}
 ];
 
-export const itSupportAdditionalScope = [
-	'SME for privileged access requests across admin, local admin, shared, and external account types.',
-	'Managed a printer queue serviced by a major external vendor.',
-	'Supported printer vendor transition and resolved printer configuration issues beyond normal front-line scope.',
-	'Improved traceability and reduced repeat work through bulk updates, filtering, and cross-ticket linkage.'
-];
-
-export const itSupportSelectedTechnicalImprovement = [
-	'Built an AI-assisted PowerShell remediation script for a major vendor application endpoint issue.',
-	'Tested versions on a dedicated device before production use.',
-	'Script passed validation and entered production for individual endpoint failures.',
-	'Recognised internally for initiative, documentation, manager endorsement, and cross-team circulation.',
-	'Used results to identify package-level deployment issues requiring further redesign.'
+export const itSupportServiceResponsibilities = [
+'Served as the subject matter expert for privileged access requests covering local administrators, shared accounts and external users.',
+'Managed the printer support queue and coordinated with the external provider during a vendor transition.',
+'Resolved printer configuration issues beyond the usual front-line scope.'
 ];
 
 export const itSupportCompactQualifications = [
-	'AWS Certified Cloud Practitioner | AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'BA History and Political Science — Griffith University | NTT internal certifications, including AI training',
+	'AWS Certified Cloud Practitioner — Amazon Web Services',
+	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
+	'Bachelor of Arts (History and Political Science) — Griffith University',
 	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
 ];
 
 export const technicalOperationsSummary = [
-	'IT Service Desk Analyst at NTT DATA with hands-on experience in endpoint remediation, application support, and Microsoft administration.',
-	'Technical focus includes deployment diagnostics, fault-pattern analysis, package-level investigation, endpoint health, privileged access, and scripted remediation.',
-	'Uses AI-assisted research and scripting to narrow faults, validate remediation paths, and improve escalation quality where access or ownership boundaries require handoff.'
+	'I investigate how software behaves on individual devices and during deployment. I use Intune logs, PowerShell and functional tests to isolate faults and determine whether a repair works beyond the test environment.'
 ];
 
 export const technicalOperationsSelectedDelivery = [
-	'Investigated a recurring vendor application endpoint failure through controlled manual testing. Built an AI-assisted PowerShell remediation script from the findings.',
-	'Mapped safe remediation handling for application folders, cache contents, and local state files. Validated what could be cleared, regenerated, or preserved before production use.',
-	'Documented the remediation process and circulated guidance to relevant teams. Recognised internally for initiative, documentation, and manager endorsement.',
-	'Used endpoint remediation results to identify package-level deployment issues requiring further redesign.'
+	'Reproduced a recurring application failure on a test device. Tested which files the repair could regenerate and which it had to preserve.',
+	'Built a PowerShell script that passed validation and entered production for individual endpoint failures.',
+	'The fix failed when bundled with the installer. I compared the two execution paths and used the findings to guide the package redesign.'
 ];
 
 export const technicalOperationsScope = [
-	'Analysed endpoint performance and device health issues during day-to-day support. Investigated recurring endpoint/application failures through device state and deployment symptoms.',
-	'Managed identity, access, and account lifecycle work across Active Directory and Microsoft administration surfaces. Handled privileged access requests across admin, local admin, shared, and external account types.',
-	'Supported printer vendor transition work. Resolved printer configuration issues beyond normal front-line scope.',
-	'Improved operational traceability through bulk updates, filtering, and cross-ticket linkage. Produced repeatable remediation guidance for endpoint/application support workflows.',
-	'Used remediation findings to separate endpoint-state faults from package-level deployment issues before escalation or handoff.'
+	'Compared device health, application behaviour and deployment logs to distinguish local faults from installation package defects.',
+	'Handled privileged access requests for administrator, shared and external accounts across Active Directory and Microsoft 365.',
+	'Linked related incidents to track recurring failures and documented which fixes support teams could apply before escalation.'
 ];
 
 export const technicalOperationsCoreSkillLines = [
-	'Endpoint/device: Intune, compliance, BitLocker recovery, Windows support, drivers, disk space, device administration, endpoint health',
-	'Applications/deployment: vendor applications, packaged installs, application faults, cache issues, shortcut issues, deployment diagnostics, remediation validation, package-level deployment diagnosis',
-	'Access/admin: Active Directory, Entra ID, security groups, privileged access, account lifecycle, Microsoft 365 admin center, Exchange, licensing',
-	'Tooling/process: ServiceNow, Jira Service Management, ITSM, remote/admin tools, operational troubleshooting, scripted fixes, PowerShell tooling, technical documentation, AI-assisted troubleshooting/scripting'
+	'Endpoint management: Windows 10/11, Microsoft Intune, device compliance, performance and health monitoring',
+	'Deployment diagnostics: Intune Management Extension logs, detection rules, PowerShell, package testing and functional validation',
+	'Identity and access: Active Directory, Entra ID (Azure AD), Kerberos, privileged access, Microsoft 365 and Exchange Online',
+	'Service operations: ServiceNow, Jira Service Management, incident investigation, technical documentation and escalation',
+	'AI tools: Microsoft 365 Copilot, Atlassian Rovo and GitHub Copilot in VS Code'
 ];
 
 export const technicalOperationsSupportingFoundation = [
-	'Supported users in a 5,000+ user enterprise environment across shared-service support operations.',
-	'Owned incidents and service requests from diagnosis through resolution, documentation, or evidence-based escalation.'
+	'Supported a 5,000+ user environment across shared enterprise services.',
+	'Used GitHub Copilot in VS Code to repair an SAP installation package and validated the package on a test device.'
 ];
 
 export const technicalOperationsCompactQualifications = [
-	'AWS Certified Cloud Practitioner | AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'BA History and Political Science — Griffith University',
+	'AWS Certified Cloud Practitioner — Amazon Web Services',
+	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
+	'Bachelor of Arts (History and Political Science) — Griffith University',
 	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
 ];
 
 export const aiProcessSummary = [
-	'Enterprise IT support professional applying AI-assisted research, scripting, documentation, and structured troubleshooting to operational support problems.',
-	'Uses AI as a practical delivery aid for fault analysis, remediation design, workflow mapping, documentation, automation enablement, and escalation quality.',
-	'Well suited to evolving operational environments where loose problems need to become documented workflows, scripts, decisions, or repeatable outputs.'
+	'I design AI-assisted workflows for incident investigation and technical review. I structure the information an agent receives, define what a successful result must demonstrate and check its output against the original evidence.'
 ];
 
-export const aiProcessSelectedDelivery = [
-	'Investigated a recurring vendor application endpoint failure through controlled manual testing. Used AI-assisted research and scripting to convert findings into a PowerShell remediation path.',
-	'Mapped safe remediation handling for application folders, cache contents, and local state files. Validated what could be cleared, regenerated, or preserved before production use.',
-	'Documented the remediation process and circulated guidance to relevant teams. Recognised internally for initiative, clarity, and manager endorsement.',
-	'Used AI-assisted investigation to convert a recurring support failure into an internal remediation path, reducing dependency on higher-tier or external-vendor investigation.',
-	'Built the remediation logic and evidence base needed to make package-level deployment automation actionable.'
+export const aiPortfolioDelivery = [
+	'Built a SvelteKit and TypeScript site that generates three role-specific résumés and a machine-readable profile from shared records.',
+	'Check each PDF against its source, verify the one-page layout and compare the file with the website build.'
 ];
 
 export const aiProcessSelfDirectedWork = [
-	'Building AI-forward portfolio, resume projection, and canonical profile workflows with deterministic PDF and machine-readable profile outputs.',
-	'Developing data visualization, assistant-design, Linux support, and AI governance projects as applied AI systems practice.',
-	'Uses self-directed AI systems projects to strengthen prompting, workflow design, documentation, deterministic outputs, technical communication, and operational analysis.'
+	'Define each agent’s task, permissions and acceptance criteria in version-controlled instructions.',
+	'Assign implementation and review to separate agents. Compare generated graph relationships with source records and review test results before accepting changes.'
 ];
 
 export const aiProcessWorkflowImprovement = [
-	'Improved operational traceability through bulk updates, filtering, and cross-ticket linkage.',
-	'Used AI-assisted drafting and analysis to turn troubleshooting results into clearer documentation and repeatable guidance.',
-	'Converted recurring support failures into remediation logic, documentation, and deployment evidence for automation-ready handoff.',
-	'Supported printer vendor transition work and resolved configuration issues beyond normal front-line scope.',
-	'Applied remediation evidence to improve handoff quality where access, ownership, or packaging boundaries required escalation.'
+	'Linked related incidents and used bulk updates to track recurring issues across tickets.',
+	'Combined AI-assisted research with controlled testing to develop a PowerShell fix for individual endpoints. The script entered production.',
+	'Turned the tested procedure into guidance that my manager endorsed for other support teams.'
 ];
 
 export const aiProcessMethodLines = [
-	'AI-assisted operations: research, troubleshooting, scripting, documentation, remediation logic, playbooks, automation-ready handoff',
-	'Process improvement: workflow traceability, process mapping, ticket linkage, repeatable guidance, documentation quality, handoff clarity',
-	'Enterprise investigation: vendor applications, packaged installs, application faults, deployment symptoms, endpoint-state evidence',
-	'Operational delivery: ServiceNow, Jira Service Management, incident/request handling, remote/admin tools, PowerShell tooling'
+	'Investigation: incident comparison, structured prompting, hypothesis testing and verification against logs and user reports',
+	'Process improvement: workflow mapping, ticket linkage, reusable troubleshooting guidance and escalation criteria',
+	'AI coordination: task definition, independent review, version control and output verification',
+	'Technical tools: PowerShell, Intune, ServiceNow, Jira Service Management, Git, SvelteKit and TypeScript',
+	'AI platforms used include Microsoft 365 Copilot, Atlassian Rovo and GitHub Copilot in VS Code'
 ];
 
 export const aiProcessSupportingFoundation = [
-	'Supported users in a 5,000+ user enterprise environment across shared-service support operations.',
-	'Owned incidents and service requests from diagnosis through resolution, documentation, or evidence-based escalation.'
+	'Used Atlassian Rovo to investigate Jira Service Management tickets in an enterprise environment supporting 5,000+ users.',
+	'Used GitHub Copilot in VS Code during an SAP installation package repair and validated the result on a test device.'
+];
+
+export const aiProcessProfessionalDevelopment = [
+	'Microsoft 365 Copilot — Eight advanced interactive modules completed, 39/40 (97.5%) on first-attempt knowledge checks.'
 ];
 
 export const aiProcessCompactQualifications = [
-	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, implementation strategy, service management, security awareness, and enterprise IT support coursework.',
-	'AWS Certified Cloud Practitioner | AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'BA History and Political Science — Griffith University'
+	'AWS Certified Cloud Practitioner — Amazon Web Services',
+	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
+	'Bachelor of Arts (History and Political Science) — Griffith University',
+	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
 ];

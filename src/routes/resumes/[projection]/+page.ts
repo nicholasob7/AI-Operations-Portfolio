@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import {
 	activeResumeProjectionDocumentSlugs,
 	getResumeProjectionDocumentBySlug
-} from '$lib/content/resume-documents';
+} from '#lib/content/resume-documents';
 
 export const entries = () =>
 	activeResumeProjectionDocumentSlugs.map((projection) => ({

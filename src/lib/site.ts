@@ -1,7 +1,7 @@
 import {
 	getHumanVisibleResumeProjections,
 	getMachineVisibleResumeProjections
-} from '$lib/content/resume-projections';
+} from '#lib/content/resume-projections';
 
 export const canonicalOrigin = 'https://nicko.obrienai.com';
 
@@ -13,6 +13,7 @@ export const sitemapRoutes = [
 	'/canonical.json',
 	'/highlights/ai-governance',
 	'/highlights/website-publication',
+	'/highlights/deployment-investigation',
 	'/highlights/endpoint-remediation',
 	'/highlights/package-redesign',
 	...getHumanVisibleResumeProjections().map((projection) => projection.htmlPath)

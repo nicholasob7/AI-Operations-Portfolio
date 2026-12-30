@@ -15,17 +15,25 @@ import {
 import {
 	aiProcessCompactQualifications,
 	aiProcessMethodLines,
-	aiProcessSelectedDelivery,
+	aiProcessProfessionalDevelopment,
+	aiPortfolioDelivery,
 	aiProcessSelfDirectedWork,
 	aiProcessSummary,
 	aiProcessSupportingFoundation,
 	aiProcessWorkflowImprovement,
-	itSupportAdditionalScope,
 	itSupportCompactQualifications,
 	itSupportCoreSkillLines,
 	itSupportProfessionalSummary,
 	itSupportRelevantExperience,
-	itSupportSelectedTechnicalImprovement,
+	itSupportServiceResponsibilities,
+	bnzProcessEvidence,
+	bnzTechnicalEvidence,
+	resumeCurrentEmployment,
+	resumeCurrentEmploymentRoleLine,
+	resumeInitiativeMetadata,
+	resumeNttProgressionBullet,
+	resumePreviousEmployment,
+	resumePreviousEmploymentRoleLine,
 	technicalOperationsCompactQualifications,
 	technicalOperationsCoreSkillLines,
 	technicalOperationsScope,
@@ -57,6 +65,7 @@ export type ResumeDocumentSection = {
 		| 'key_terms'
 		| 'selected_experience'
 		| 'selected_evidence'
+		| 'professional_development'
 		| 'qualifications';
 	title: string;
 	blocks: ResumeDocumentBlock[];
@@ -104,8 +113,29 @@ const getProjectionOrThrow = (projectionId: ResumeProjectionId): ResumeProjectio
 
 const getRoleSubheading = (projectionId: ResumeProjectionId) => {
 	const guidance = projectionSelectionGuidanceById[projectionId];
-	return `${guidance.roleFamily} | ${personProfile.currentEmployment.role} | ${personProfile.currentEmployment.location}`;
+	return `${guidance.roleFamily} | ${personProfile.currentEmployment.role}`;
 };
+
+const buildEmploymentGroup = (bnzItems: string[], nttItems: string[]): ResumeDocumentBlock => ({
+	type: 'experience_group',
+	items: [
+		{
+			title: `${resumeCurrentEmploymentRoleLine} | ${resumeCurrentEmployment.period.display}`,
+			items: bnzItems
+		},
+		{
+			title: `${resumePreviousEmploymentRoleLine} | ${resumePreviousEmployment.period.display}`,
+			items: [resumeNttProgressionBullet, ...nttItems]
+		}
+	]
+});
+
+const evidenceGroup = (items: Array<{ title: string; items: string[] }>): ResumeDocumentBlock => ({
+	type: 'experience_group',
+	items
+});
+
+const completedProjectHeading = `${resumeInitiativeMetadata.completed.label} — NTT DATA | ${resumeInitiativeMetadata.completed.period.display}`;
 
 const buildItSupportDocument = (): ResumeProjectionDocument => {
 	const projection = getProjectionOrThrow('it_support');
@@ -121,9 +151,9 @@ const buildItSupportDocument = (): ResumeProjectionDocument => {
 		roleFamily: projection.roleFamily,
 		sectionOrder: [
 			'professional_summary',
-			'key_terms',
 			'selected_experience',
 			'selected_evidence',
+			'key_terms',
 			'qualifications'
 		],
 		sections: [
@@ -133,13 +163,8 @@ const buildItSupportDocument = (): ResumeProjectionDocument => {
 				blocks: [{ type: 'paragraphs', lines: itSupportProfessionalSummary }]
 			},
 			{
-				id: 'key_terms',
-				title: 'Key Terms and Skills',
-				blocks: [{ type: 'bullet_list', items: itSupportCoreSkillLines }]
-			},
-			{
 				id: 'selected_experience',
-				title: 'Selected Experience',
+				title: 'Professional Experience',
 				blocks: [
 					{
 						type: 'experience_group',
@@ -147,21 +172,26 @@ const buildItSupportDocument = (): ResumeProjectionDocument => {
 							title: experience.titleWithPeriod,
 							items: experience.items
 						}))
-					},
-					{
-						type: 'bullet_list',
-						items: itSupportAdditionalScope
 					}
 				]
 			},
 			{
 				id: 'selected_evidence',
-				title: 'Selected Evidence',
-				blocks: [{ type: 'bullet_list', items: itSupportSelectedTechnicalImprovement }]
+				title: 'Service Desk Responsibilities',
+				blocks: [
+					evidenceGroup([
+						{ title: 'Privileged access and vendor coordination — NTT DATA', items: itSupportServiceResponsibilities }
+					])
+				]
+			},
+			{
+				id: 'key_terms',
+				title: 'Skills',
+				blocks: [{ type: 'bullet_list', items: itSupportCoreSkillLines }]
 			},
 			{
 				id: 'qualifications',
-				title: 'Qualifications',
+				title: 'Education and Certifications',
 				blocks: [{ type: 'bullet_list', items: itSupportCompactQualifications }]
 			}
 		],
@@ -183,9 +213,9 @@ const buildTechnicalOperationsDocument = (): ResumeProjectionDocument => {
 		roleFamily: projection.roleFamily,
 		sectionOrder: [
 			'professional_summary',
+			'selected_evidence',
 			'key_terms',
 			'selected_experience',
-			'selected_evidence',
 			'qualifications'
 		],
 		sections: [
@@ -195,26 +225,32 @@ const buildTechnicalOperationsDocument = (): ResumeProjectionDocument => {
 				blocks: [{ type: 'paragraphs', lines: technicalOperationsSummary }]
 			},
 			{
+				id: 'selected_evidence',
+				title: 'Technical Project',
+				blocks: [
+					evidenceGroup([
+						{ title: completedProjectHeading, items: technicalOperationsSelectedDelivery }
+					])
+				]
+			},
+			{
 				id: 'key_terms',
-				title: 'Key Terms and Skills',
+				title: 'Skills',
 				blocks: [{ type: 'bullet_list', items: technicalOperationsCoreSkillLines }]
 			},
 			{
 				id: 'selected_experience',
-				title: 'Selected Experience',
+				title: 'Professional Experience',
 				blocks: [
-					{ type: 'bullet_list', items: technicalOperationsScope },
-					{ type: 'bullet_list', items: technicalOperationsSupportingFoundation }
+					buildEmploymentGroup(bnzTechnicalEvidence, [
+						...technicalOperationsSupportingFoundation,
+						...technicalOperationsScope
+					])
 				]
 			},
 			{
-				id: 'selected_evidence',
-				title: 'Selected Evidence',
-				blocks: [{ type: 'bullet_list', items: technicalOperationsSelectedDelivery }]
-			},
-			{
 				id: 'qualifications',
-				title: 'Qualifications',
+				title: 'Education and Certifications',
 				blocks: [{ type: 'bullet_list', items: technicalOperationsCompactQualifications }]
 			}
 		],
@@ -236,9 +272,10 @@ const buildAiProcessDocument = (): ResumeProjectionDocument => {
 		roleFamily: projection.roleFamily,
 		sectionOrder: [
 			'professional_summary',
-			'key_terms',
-			'selected_experience',
 			'selected_evidence',
+			'selected_experience',
+			'key_terms',
+			'professional_development',
 			'qualifications'
 		],
 		sections: [
@@ -248,29 +285,38 @@ const buildAiProcessDocument = (): ResumeProjectionDocument => {
 				blocks: [{ type: 'paragraphs', lines: aiProcessSummary }]
 			},
 			{
-				id: 'key_terms',
-				title: 'Key Terms and Skills',
-				blocks: [{ type: 'bullet_list', items: aiProcessMethodLines }]
+				id: 'selected_evidence',
+				title: 'Independent Projects',
+				blocks: [
+					evidenceGroup([
+						{ title: 'Eliora — Multi-agent coordination', items: aiProcessSelfDirectedWork },
+						{ title: 'Portfolio automation', items: aiPortfolioDelivery }
+					])
+				]
 			},
 			{
 				id: 'selected_experience',
-				title: 'Selected Experience',
+				title: 'Professional Experience',
 				blocks: [
-					{ type: 'bullet_list', items: aiProcessWorkflowImprovement },
-					{ type: 'bullet_list', items: aiProcessSupportingFoundation }
+					buildEmploymentGroup(bnzProcessEvidence, [
+						...aiProcessSupportingFoundation,
+						...aiProcessWorkflowImprovement
+					])
 				]
 			},
 			{
-				id: 'selected_evidence',
-				title: 'Selected Evidence',
-				blocks: [
-					{ type: 'bullet_list', items: aiProcessSelectedDelivery },
-					{ type: 'bullet_list', items: aiProcessSelfDirectedWork }
-				]
+				id: 'key_terms',
+				title: 'Skills',
+				blocks: [{ type: 'bullet_list', items: aiProcessMethodLines }]
+			},
+			{
+				id: 'professional_development',
+				title: 'Professional Development',
+				blocks: [{ type: 'bullet_list', items: aiProcessProfessionalDevelopment }]
 			},
 			{
 				id: 'qualifications',
-				title: 'Qualifications',
+				title: 'Education and Certifications',
 				blocks: [{ type: 'bullet_list', items: aiProcessCompactQualifications }]
 			}
 		],

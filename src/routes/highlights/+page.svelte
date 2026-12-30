@@ -1,11 +1,11 @@
 <script lang="ts">
-	import DestinationActions, { type DestinationAction } from '$lib/components/DestinationActions.svelte';
-	import EvidenceHighlightsList from '$lib/components/highlights/EvidenceHighlightsList.svelte';
-	import PortraitIntro from '$lib/components/PortraitIntro.svelte';
+	import DestinationActions, { type DestinationAction } from '#lib/components/DestinationActions.svelte';
+	import EvidenceHighlightsList from '#lib/components/highlights/EvidenceHighlightsList.svelte';
+	import PortraitIntro from '#lib/components/PortraitIntro.svelte';
 	import {
 		highlightsPageSummary,
 		highlightsPageTitle
-	} from '$lib/content/highlights';
+	} from '#lib/content/highlights';
 	import './+page.css';
 
 	const scrollToTop = () => {

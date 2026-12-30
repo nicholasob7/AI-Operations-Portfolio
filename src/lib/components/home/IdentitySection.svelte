@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { personProfilePublicLinks } from '$lib/content/person-profile';
+	import { personProfilePublicLinks } from '#lib/content/person-profile';
 
 	type Props = {
 		navigationReady: boolean;
@@ -24,8 +24,7 @@
 				<li>
 					<a
 						aria-disabled={!navigationReady}
-						class:interaction-disabled={!navigationReady}
-						class="identity-link"
+						class={['identity-link', { 'interaction-disabled': !navigationReady }]}
 						href={item.href}
 						rel={item.id === 'email' ? undefined : 'noopener noreferrer'}
 						target={item.id === 'email' ? undefined : '_blank'}

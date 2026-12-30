@@ -10,8 +10,7 @@
 <section id="tail-head" class="card profile-tail">
 	<div class="tail-actions">
 		<button
-			class:interaction-disabled={!entrySettled}
-			class="cta cta-return-top"
+			class={['cta cta-return-top', { 'interaction-disabled': !entrySettled }]}
 			disabled={!entrySettled}
 			type="button"
 			onclick={returnToTop}

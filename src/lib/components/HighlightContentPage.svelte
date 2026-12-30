@@ -3,9 +3,9 @@
 		import { onMount } from 'svelte';
 		import DestinationActions, { type DestinationAction } from './DestinationActions.svelte';
 		import PortraitIntro from './PortraitIntro.svelte';
-		import type { HighlightContent, HighlightContentListItem } from '$lib/content/highlight-content';
-		import { getEntryImage, isPortraitEntry, type EntrySurface } from '$lib/entry-surfaces';
-		import { setPortraitIntroHandoff } from '$lib/portrait-intro';
+		import type { HighlightContent, HighlightContentListItem } from '#lib/content/highlight-content';
+		import { getEntryImage, isPortraitEntry, type EntrySurface } from '#lib/entry-surfaces';
+		import { setPortraitIntroHandoff } from '#lib/portrait-intro';
 
 		type Props = {
 			actions: DestinationAction[];
@@ -55,8 +55,7 @@
 		{/if}
 
 		<div
-			class:doc-text-highlighted={detail.highlightDetailText}
-			class="doc-text"
+			class={['doc-text', { 'doc-text-highlighted': detail.highlightDetailText }]}
 			aria-label={detail.ariaLabel}
 		>
 			{#each detail.sections as section}
