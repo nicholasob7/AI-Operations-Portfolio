@@ -25,6 +25,9 @@ vite.config.ts.timestamp-*
 # Local audits and working reports
 /reports
 
+# Local PDF preview renders
+/tmp
+
 # Local archive snapshots
 /scripts/archive
 
