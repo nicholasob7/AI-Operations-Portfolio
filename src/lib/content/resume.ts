@@ -232,7 +232,7 @@ export const activeProjectActive = [
 export const delegatedScope = [
 	'Subject matter expert for the managed print queue serviced by a major external vendor.',
 	'Supported a managed print vendor transition through vendor liaison and project work.',
-	'Resolve print and output device configuration issues beyond standard front-line scope.',
+	'Resolved print configuration issues beyond standard front-line scope.',
 	'Reduced avoidable escalation.',
 	'Reworked a fragmented multi-ticket process using bulk changes, filter logic, and cross-ticket linkage.',
 	'Improved traceability across related requests.',
@@ -297,7 +297,7 @@ export const progressionStages: ResumeProgressionStage[] = [
 		id: 'specialist_improvement',
 		title: 'Specialist and Improvement Scope',
 		items: [
-			'Became the SME for privileged access requests across admin, local admin, shared, and external account types.',
+			'Handled privileged access requests across admin, local admin, shared, and external account types.',
 			'Took on vendor-facing queue and transition responsibilities beyond normal front-line scope.',
 			'Reworked a fragmented multi-ticket process using bulk changes, filter logic, and cross-ticket linkage.',
 			'Reduced avoidable escalation, improved traceability, and cut staff time and repeat work.'
@@ -470,9 +470,9 @@ titleWithPeriod: `${resumePreviousEmploymentRoleLine} | ${resumePreviousEmployme
 ];
 
 export const itSupportServiceResponsibilities = [
-'Subject matter expert for privileged access: local administrator, shared account and external user requests, including account lifecycle and security group changes.',
-'Subject matter expert for the managed print queue, owning queue issues and liaising with the external provider through a vendor transition.',
-'Resolve print and output device configuration issues beyond standard front-line scope.'
+'Handled privileged access requests covering local administrator, shared account and external user access, including account lifecycle and security group changes.',
+'Was the subject matter expert for the print queue, owning queue issues and liaising with the external provider through a vendor transition.',
+'Resolved print configuration issues beyond standard front-line scope.'
 ];
 
 export const itSupportCompactQualifications = resumeQualifications;
