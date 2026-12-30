@@ -5,10 +5,10 @@ export const highlightsIndexRoute = '/highlights';
 export const highlightsPageTitle = 'Evidence Highlights';
 
 export const highlightsPageSummary =
-	'Examples of incident investigation, deployment testing, AI coordination and software delivery.';
+	'Evidence from enterprise IT support: authentication recovery, deployment investigation, shared-service disruption and AI-assisted diagnosis.';
 
 export const homepageHighlightsGatewayCopy =
-	'Explore the deployment investigation, the endpoint and package repairs, and my independent work in AI coordination and website automation.';
+	'Read the authentication and deployment investigations, the shared-service disruption case, and the earlier endpoint and package repairs.';
 
 export type HighlightsEntry = {
 	evidenceNodeId: EvidenceNodeId;
@@ -19,10 +19,40 @@ export type HighlightsEntry = {
 
 export const highlightsEntries: HighlightsEntry[] = [
 	{
+		evidenceNodeId: 'authentication_recovery',
+		href: '/highlights/authentication-recovery',
+		ctaLabel: 'Open highlight',
+		ctaClass: 'ai-governance-cta'
+	},
+	{
 		evidenceNodeId: 'deployment_investigation',
 		href: '/highlights/deployment-investigation',
 		ctaLabel: 'Open highlight',
 		ctaClass: 'deployment-investigation-cta'
+	},
+	{
+		evidenceNodeId: 'multi_user_disruption',
+		href: '/highlights/multi-user-disruption',
+		ctaLabel: 'Open highlight',
+		ctaClass: 'ai-governance-cta'
+	},
+	{
+		evidenceNodeId: 'remote_access_repair',
+		href: '/highlights/remote-access-repair',
+		ctaLabel: 'Open highlight',
+		ctaClass: 'ai-governance-cta'
+	},
+	{
+		evidenceNodeId: 'environment_comparison',
+		href: '/highlights/environment-comparison',
+		ctaLabel: 'Open highlight',
+		ctaClass: 'ai-governance-cta'
+	},
+	{
+		evidenceNodeId: 'ai_assisted_investigation',
+		href: '/highlights/ai-assisted-investigation',
+		ctaLabel: 'Open highlight',
+		ctaClass: 'ai-governance-cta'
 	},
 	{
 		evidenceNodeId: 'endpoint_remediation',

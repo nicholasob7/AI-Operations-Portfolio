@@ -27,9 +27,17 @@ export const projectionSelectionGuidance = [
 		secondaryPracticeAreaIds: ['technical_operations_practice'],
 		coreEvidenceNodeIds: [
 			'service_desk_foundation',
+			'authentication_recovery',
+			'multi_user_disruption',
+			'remote_access_repair',
 			'privileged_access_and_operational_scope'
 		],
-			secondaryEvidenceNodeIds: ['endpoint_remediation', 'deployment_investigation']
+		secondaryEvidenceNodeIds: [
+			'environment_comparison',
+			'ai_assisted_investigation',
+			'endpoint_remediation',
+			'deployment_investigation'
+		]
 	},
 	{
 		projectionId: 'technical_operations',
@@ -56,13 +64,17 @@ export const projectionSelectionGuidance = [
 			'support_practice',
 			'documentation_delivery_evidence'
 		],
-			coreEvidenceNodeIds: [
-				'endpoint_remediation',
-				'package_redesign',
-				'deployment_investigation',
-				'privileged_access_and_operational_scope',
-				'service_desk_foundation'
-			]
+		coreEvidenceNodeIds: [
+			'authentication_recovery',
+			'deployment_investigation',
+			'multi_user_disruption',
+			'remote_access_repair',
+			'environment_comparison',
+			'endpoint_remediation',
+			'package_redesign',
+			'privileged_access_and_operational_scope',
+			'service_desk_foundation'
+		]
 	},
 	{
 		projectionId: 'ai_process',
@@ -95,12 +107,13 @@ export const projectionSelectionGuidance = [
 			'documentation_delivery_evidence'
 		],
 		secondaryPracticeAreaIds: ['technical_operations_practice'],
-			coreEvidenceNodeIds: [
-				'endpoint_remediation',
-				'package_redesign',
-				'ai_governance',
-				'website_publication'
-			],
+		coreEvidenceNodeIds: [
+			'ai_assisted_investigation',
+			'endpoint_remediation',
+			'package_redesign',
+			'ai_governance',
+			'website_publication'
+		],
 		secondaryEvidenceNodeIds: ['privileged_access_and_operational_scope', 'deployment_investigation']
 	}
 ] satisfies ProjectionSelectionGuidance[];

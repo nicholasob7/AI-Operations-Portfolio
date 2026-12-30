@@ -51,7 +51,12 @@ export type PracticeAreaId =
 export type EvidenceNodeId =
 	| 'service_desk_foundation'
 	| 'privileged_access_and_operational_scope'
+	| 'authentication_recovery'
 	| 'deployment_investigation'
+	| 'multi_user_disruption'
+	| 'remote_access_repair'
+	| 'environment_comparison'
+	| 'ai_assisted_investigation'
 	| 'endpoint_remediation'
 	| 'package_redesign'
 	| 'ai_governance'

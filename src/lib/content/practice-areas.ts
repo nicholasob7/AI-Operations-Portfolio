@@ -19,7 +19,13 @@ export const practiceAreas = [
 		],
 		evidenceNodeIds: [
 			'service_desk_foundation',
-			'deployment_investigation', 'privileged_access_and_operational_scope'
+			'authentication_recovery',
+			'deployment_investigation',
+			'multi_user_disruption',
+			'remote_access_repair',
+			'environment_comparison',
+			'ai_assisted_investigation',
+			'privileged_access_and_operational_scope'
 		],
 		projectionIds: ['it_support', 'technical_operations', 'ai_process']
 	},
@@ -39,7 +45,12 @@ export const practiceAreas = [
 			'endpoint remediation'
 		],
 			evidenceNodeIds: [
-				'deployment_investigation', 'privileged_access_and_operational_scope',
+				'authentication_recovery',
+				'deployment_investigation',
+				'multi_user_disruption',
+				'remote_access_repair',
+				'environment_comparison',
+				'privileged_access_and_operational_scope',
 				'endpoint_remediation',
 				'package_redesign'
 			],
@@ -61,6 +72,7 @@ export const practiceAreas = [
 			'repeatable operational outputs'
 		],
 			evidenceNodeIds: [
+				'ai_assisted_investigation',
 				'endpoint_remediation',
 				'package_redesign',
 				'ai_governance',
@@ -85,7 +97,13 @@ export const practiceAreas = [
 		],
 			evidenceNodeIds: [
 				'service_desk_foundation',
-				'deployment_investigation', 'privileged_access_and_operational_scope',
+				'authentication_recovery',
+				'deployment_investigation',
+				'multi_user_disruption',
+				'remote_access_repair',
+				'environment_comparison',
+				'ai_assisted_investigation',
+				'privileged_access_and_operational_scope',
 				'endpoint_remediation',
 				'package_redesign',
 				'ai_governance',

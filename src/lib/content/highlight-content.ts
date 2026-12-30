@@ -334,3 +334,242 @@ export const websitePublicationContent: HighlightContent = {
 		}
 	]
 };
+
+export const authenticationRecoveryContent: HighlightContent = {
+	title: 'Authentication Recovery',
+	titleId: 'authentication-recovery-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'authentication recovery evidence',
+	highlightDetailText: true,
+	standfirst:
+		'An enterprise application refused access after a password change. I traced the sign-in path, protected a working credential and restored access without a lockout.',
+	sections: [
+		{
+			title: 'What happened',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'After a password change, an enterprise application refused access. Windows sign-in restrictions, cached sign-in tickets and a corporate network status error appeared at the same time, so the fault could have been in the account, the device or the network.'
+				}
+			]
+		},
+		{
+			title: 'What I checked',
+			blocks: [
+				{
+					type: 'list',
+					items: [
+						'How the device was discovering its domain and which sign-in context it was holding.',
+						'Cached sign-in tickets and the credential prompt presented by the application access gateway.',
+						'The corporate network status reported at the same moment.'
+					]
+				}
+			]
+		},
+		{
+			title: 'What I left alone',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'A working PIN was still accepted, so I did not test alternatives that risked a lockout and would have removed the remaining route into the account.'
+				}
+			]
+		},
+		{
+			title: 'Outcome',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'Corporate connectivity and sign-in tickets returned, and application access was restored with domain-format credentials and remembered credentials. Other sign-in outcomes were not confirmed, so I report only what was observed.'
+				}
+			]
+		}
+	]
+};
+
+export const multiUserDisruptionContent: HighlightContent = {
+	title: 'Multi-User Disruption',
+	titleId: 'multi-user-disruption-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'multi-user disruption evidence',
+	highlightDetailText: true,
+	standfirst:
+		'Five of six people on one team reported the same application error. I reproduced it, ruled out the local fix and recommended a wider incident assessment.',
+	sections: [
+		{
+			title: 'The reports',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'People on the same team could not connect to an application, with errors at the secure connection layer. Five of the six members of the team reported it, and other users reported failures in different applications at the same time.'
+				}
+			]
+		},
+		{
+			title: 'What I did',
+			blocks: [
+				{
+					type: 'list',
+					items: [
+						'Reproduced the error rather than working from the description alone.',
+						'Checked general connectivity and the status of the security client on the device.',
+						'Ran the usual local remediation steps and recorded that they changed nothing.',
+						'Compared the reports across users to judge how far the fault reached.'
+					]
+				}
+			]
+		},
+		{
+			title: 'What I concluded',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'The shared pattern pointed to a common service rather than one laptop. I recommended a wider incident assessment and escalation instead of repeating the same endpoint work on each machine. The common root cause and the final restoration were not confirmed in the history available to me.'
+				}
+			]
+		}
+	]
+};
+
+export const remoteAccessRepairContent: HighlightContent = {
+	title: 'Remote Access Repair',
+	titleId: 'remote-access-repair-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'remote access repair evidence',
+	highlightDetailText: true,
+	standfirst:
+		'A remote user could not start the security client that provides access to work services. I checked the device signals, then worked with endpoint specialists to get an approved repair package offered to the device.',
+	sections: [
+		{
+			title: 'What happened',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'A remote employee could not launch the security client required for access to work services.'
+				}
+			]
+		},
+		{
+			title: 'What I checked',
+			blocks: [
+				{
+					type: 'list',
+					items: [
+						'Device identity and how the device was enrolled.',
+						'The one-time code behaviour during sign-in.',
+						'Operating-system and device-management signals recorded on the machine.'
+					]
+				}
+			]
+		},
+		{
+			title: 'Working with specialists',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'I handed the checks I had completed to the endpoint specialists and stayed with the case until an approved repair package was made available in the software portal. Installation and restart were recorded. The final working state was not confirmed in the history available to me.'
+				}
+			]
+		}
+	]
+};
+
+export const environmentComparisonContent: HighlightContent = {
+	title: 'Environment Comparison',
+	titleId: 'environment-comparison-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'environment comparison evidence',
+	highlightDetailText: true,
+	standfirst:
+		'A replacement laptop could not connect to a database. I compared it against the machine that still worked and dropped my first hypothesis when the evidence contradicted it.',
+	sections: [
+		{
+			title: 'What happened',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'A database client on a replacement laptop failed to load the library it needed for a connection. The previous laptop still worked, which gave me a working reference to compare against.'
+				}
+			]
+		},
+		{
+			title: 'What I compared',
+			blocks: [
+				{
+					type: 'list',
+					items: [
+						'Runtime versions installed on both machines.',
+						'Client installation paths and connection configuration.',
+						'Which components the software catalogue offered to each machine.',
+						'Evidence taken from the device that still worked.'
+					]
+				}
+			]
+		},
+		{
+			title: 'A hypothesis revised',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'An early reading pointed at a missing client. Evidence from the working machine contradicted that, so I dropped the assumption and moved to the configuration differences between the two environments.'
+				}
+			]
+		},
+		{
+			title: 'Outcome',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'I documented the comparison and the configuration differences for the specialist owner. The final resolution was not confirmed in the history available to me.'
+				}
+			]
+		}
+	]
+};
+
+export const aiAssistedInvestigationContent: HighlightContent = {
+	title: 'AI-Assisted Investigation',
+	titleId: 'ai-assisted-investigation-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'AI-assisted investigation evidence',
+	highlightDetailText: true,
+	standfirst:
+		'I use Microsoft 365 Copilot to retrieve earlier incidents, research technical detail and prepare incident notes, with prompts that keep confirmed facts separate from hypotheses.',
+	sections: [
+		{
+			title: 'What I use it for',
+			blocks: [
+				{
+					type: 'list',
+					items: [
+						'Retrieving earlier incidents and comparing them with the current symptoms.',
+						'Technical research before a diagnostic decision.',
+						'Preparing incident notes that leave completed work visible to the next reader.'
+					]
+				}
+			]
+		},
+		{
+			title: 'How I structure the prompts',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'I keep confirmed facts, open questions and completed work in separate parts of the prompt, and I ask for one useful next step rather than a list of guesses. That keeps the answer tied to what is actually known about the device and the user.'
+				}
+			]
+		},
+		{
+			title: 'What I have and have not done',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'I have explored scheduled audits of earlier conversations, reusable investigation prompts, workflow checks and escalation criteria as design work. They are not deployed automation.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I completed eight interactive advanced modules with 39 of 40 knowledge checks correct on the first attempt. That is a completed course, not an official certification.'
+				}
+			]
+		}
+	]
+};
