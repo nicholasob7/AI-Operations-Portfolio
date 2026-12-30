@@ -7,7 +7,7 @@
 		<h2 id="professional-profile-head" tabindex="-1">AI-Forward IT Operations and Process Improvement</h2>
 		<HomeInnerPanel>
 			<p>
-				I work on the service desk at Bank of New Zealand. At NTT DATA, I used AI-assisted research and PowerShell
+				I work on the service desk at Bank of New Zealand. At NTT DATA, I used AI-assisted research and scripting
 				to build a script that passed validation and went into production to fix individual endpoint failures.
 			</p>
 		</HomeInnerPanel>

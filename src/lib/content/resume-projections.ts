@@ -44,7 +44,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'Front-line enterprise support projection for incident handling, service requests, Microsoft administration, identity and access work, endpoint troubleshooting, and escalation judgment.',
 		htmlPath: '/resumes/it-support',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_IT_Support.pdf?v=346b95b5ebf2',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_IT_Support.pdf?v=ff64f5d2b803',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,
@@ -66,7 +66,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'Operational support projection for endpoint remediation, application support, deployment troubleshooting, privileged access handling, package-level investigation, and structured improvement work.',
 		htmlPath: '/resumes/technical-operations',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_Technical_Operations.pdf?v=3b4e47dd072d',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_Technical_Operations.pdf?v=c4ace4b08777',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,
@@ -88,7 +88,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'AI-forward operations projection for workflow mapping, troubleshooting analysis, documentation, remediation design, and turning recurring support issues into repeatable operational outputs.',
 		htmlPath: '/resumes/ai-process',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_AI_Process.pdf?v=8957d7f5cabf',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_AI_Process.pdf?v=9f57d3cc6617',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,

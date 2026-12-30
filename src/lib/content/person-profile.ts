@@ -61,7 +61,7 @@ export const personProfile = {
 	headline: 'AI-Forward IT Operations and Process Improvement',
 	summary: [
 		'Service Desk Engineer at BNZ with enterprise support experience since November 2022.',
-		'At NTT DATA, used AI-assisted research and PowerShell scripting to resolve individual endpoint failures in production.',
+		'At NTT DATA, used AI-assisted research and scripting to resolve individual endpoint failures in production.',
 		'Independent projects include coordinating AI agents to implement and review portfolio changes.'
 	],
 	publicLinks: personProfilePublicLinks,
