@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Resumes from '#lib/components/home/Resumes.svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import DestinationActions, { type DestinationAction } from '#lib/components/DestinationActions.svelte';
 	import PortraitIntro, { type PortraitIntroState } from '#lib/components/PortraitIntro.svelte';
@@ -18,7 +17,7 @@
 	import { canonicalOrigin } from '#lib/site';
 	import { onMount } from 'svelte';
 
-	const resumeTitle = "Nicholas Francis O'Brien | Résumés by role";
+	const resumeTitle = "Nicholas Francis O'Brien | Resume Versions";
 	const resumeDescription =
 		"Resume versions for Nicholas Francis O'Brien across IT Support, Technical Operations, and AI / Process Improvement.";
 	const resumeEntrySurface = resolveEntrySurface('resume');
@@ -119,8 +118,11 @@
 		<div class="hero-panel-content">
 			<div class="hero-copy">
 				<h1>Nicholas Francis O'Brien</h1>
-				<p class="focus-line">Résumés by role</p>
-					<p class="hero-note">Open a one-page PDF or read the full résumé online below.</p>
+				<p class="focus-line">Resume Versions</p>
+					<p class="hero-note">
+						Choose the resume version closest to the role. Each version can be read on-site or opened as the
+						reviewed one-page PDF artifact, with the same substantive resume content preserved across formats.
+					</p>
 				<div class="hero-context" aria-label="Current role context">
 					<p class="hero-context-label">Current Role</p>
 					<p class="role-line">{resumeCurrentEmploymentRoleLine}</p>
@@ -130,13 +132,14 @@
 		</div>
 	</header>
 
-	<Resumes />
-
 	<section class="panel projections-panel" aria-labelledby="role-specific-resumes-heading">
 		<div class="section-head">
 			<div class="section-head-copy">
-				<h2 id="role-specific-resumes-heading">Compare roles</h2>
-				<p class="section-note">Choose the experience most relevant to your team.</p>
+				<h2 id="role-specific-resumes-heading">Resume Versions</h2>
+				<p class="section-note">
+					The active public resume surface is projection-based. These are the only published resume artifacts in
+					active use.
+				</p>
 			</div>
 		</div>
 
@@ -150,7 +153,7 @@
 					</div>
 
 					<div class="projection-card-targets">
-						<p class="hero-context-label">Relevant roles</p>
+						<p class="hero-context-label">Role Targets</p>
 						<ul class="target-list">
 							{#each projection.roleTargets as roleTarget}
 								<li>{roleTarget}</li>
@@ -160,13 +163,13 @@
 
 					<div class="projection-card-actions">
 						<a
-							class="projection-action projection-action-primary" aria-label={`Read ${projection.label} résumé online`}
+							class="projection-action projection-action-primary"
 							href={projection.htmlPath}
 						>
-							Read online
+							View Resume
 						</a>
 						<a
-							class="projection-action" aria-label={`Open ${projection.label} PDF`}
+							class="projection-action"
 							href={projection.pdfPath}
 							rel="noopener noreferrer"
 							target="_blank"

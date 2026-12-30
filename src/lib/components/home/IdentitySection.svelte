@@ -18,7 +18,6 @@
 	<div class="section-flow">
 		<div class="identity-heading">
 			<h1>Nicko O'Brien</h1>
-<p class="specialties">Enterprise IT support · Deployment diagnostics · AI workflow design</p>
 		</div>
 		<ul class="identity-links" aria-label="Public links">
 			{#each personProfilePublicLinks.filter((item) => item.id !== 'website') as item (item.id)}
@@ -38,7 +37,3 @@
 		</ul>
 	</div>
 </section>
-
-<style>
-.specialties { text-align: center; color: #cfe6ff; line-height: 1.45; margin: .45rem auto 0; max-width: 48rem; text-wrap: balance; }
-</style>
