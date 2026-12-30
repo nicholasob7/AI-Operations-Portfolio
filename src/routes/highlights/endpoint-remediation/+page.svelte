@@ -7,7 +7,7 @@
 	const endpointRemediationEntrySurface = resolveEntrySurface('endpointRemediation');
 	const endpointRemediationTitle = "Endpoint Remediation | Nicko O'Brien";
 	const endpointRemediationDescription =
-		'Detailed portfolio entry for the Endpoint Remediation evidence highlight.';
+		'How I built an endpoint remediation script for a failed application migration, passed approval, used it in production, and fed the result into a wider fix.';
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });
