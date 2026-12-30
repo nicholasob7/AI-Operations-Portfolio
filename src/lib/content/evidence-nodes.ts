@@ -318,7 +318,7 @@ export const evidenceNodes = [
 		label: 'Package Redesign',
 		summary:
 			'Package redesign and migration stabilization work derived from validated remediation logic and test-device confirmation.',
-		status: 'mixed_or_transitional',
+		status: 'active',
 		practiceAreaIds: [
 			'technical_operations_practice',
 			'ai_process_improvement_practice',
@@ -350,7 +350,7 @@ export const evidenceNodes = [
 		id: 'ai_governance',
 		label: 'AI Governance',
 		summary:
-			'How I coordinate AI agents, check technical claims and verify generated files before release.',
+			'AI governance thinking, semantic control, authority separation, and structured reasoning for high-consequence systems.',
 		status: 'active',
 		practiceAreaIds: ['ai_process_improvement_practice', 'documentation_delivery_evidence'],
 		projectionIds: ['ai_process'],
@@ -364,9 +364,9 @@ export const evidenceNodes = [
 			'human-in-the-loop'
 		],
 		publicDetails: [
-			'Independent portfolio work separates AI-assisted implementation from review and checks the generated PDFs against the website build.',
-			'Claims about software deployment distinguish test-device validation from production use.',
-			'Eliora uses version-controlled instructions to define responsibilities and review changes.'
+			'Governance framing separates intent, doctrine, policy, and execution.',
+			'Public material emphasizes semantic precision, traceability, and safe handling of ambiguity.',
+			'Qualification notes keep analytical characterization separate from employment reference claims.'
 		],
 		withheldDetailsNote:
 			'Only bounded public governance-direction detail is exposed through the portfolio surface.',
