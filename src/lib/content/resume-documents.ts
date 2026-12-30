@@ -178,7 +178,7 @@ const buildItSupportDocument = (): ResumeProjectionDocument => {
 				title: 'Service Desk Responsibilities',
 				blocks: [
 					evidenceGroup([
-						{ title: 'Privileged access and vendor coordination — NTT DATA', items: itSupportServiceResponsibilities }
+						{ title: 'Privileged access and printer queue — NTT DATA', items: itSupportServiceResponsibilities }
 					])
 				]
 			},
