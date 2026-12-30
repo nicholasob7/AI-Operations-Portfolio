@@ -1,5 +1,5 @@
 <script lang="ts">
-	import HomeInnerPanel from '$lib/components/home/HomeInnerPanel.svelte';
+	import HomeInnerPanel from '#lib/components/home/HomeInnerPanel.svelte';
 
 	type Props = {
 		navigationReady: boolean;
@@ -21,8 +21,7 @@
 			</p>
 			<a
 				aria-disabled={!navigationReady}
-				class:interaction-disabled={!navigationReady}
-				class="cta cta-resume resumes-cta"
+				class={['cta cta-resume resumes-cta', { 'interaction-disabled': !navigationReady }]}
 				href="/resumes"
 				data-sveltekit-preload-code="hover"
 				tabindex={navigationReady ? undefined : -1}

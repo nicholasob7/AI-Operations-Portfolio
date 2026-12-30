@@ -1,8 +1,8 @@
 <script lang="ts">
-	import HighlightContentPage from '$lib/components/HighlightContentPage.svelte';
-	import { deploymentInvestigationContent } from '$lib/content/highlight-content';
-	import { resolveEntrySurface } from '$lib/entry-surfaces';
-	import type { DestinationAction } from '$lib/components/DestinationActions.svelte';
+	import HighlightContentPage from '#lib/components/HighlightContentPage.svelte';
+	import { deploymentInvestigationContent } from '#lib/content/highlight-content';
+	import { resolveEntrySurface } from '#lib/entry-surfaces';
+	import type { DestinationAction } from '#lib/components/DestinationActions.svelte';
 
 	const deploymentInvestigationEntrySurface = resolveEntrySurface('deploymentInvestigation');
 	const deploymentInvestigationTitle = "Intune Deployment Investigation | Nicko O'Brien";

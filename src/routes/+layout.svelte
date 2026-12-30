@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { toCanonicalUrl } from '$lib/site';
+	import { toCanonicalUrl } from '#lib/site';
 	import './fonts.css';
 	import './layout.css';
 

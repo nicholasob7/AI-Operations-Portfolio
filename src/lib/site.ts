@@ -1,7 +1,7 @@
 import {
 	getHumanVisibleResumeProjections,
 	getMachineVisibleResumeProjections
-} from '$lib/content/resume-projections';
+} from '#lib/content/resume-projections';
 
 export const canonicalOrigin = 'https://nicko.obrienai.com';
 

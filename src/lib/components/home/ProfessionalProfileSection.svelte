@@ -1,5 +1,5 @@
 <script lang="ts">
-	import HomeInnerPanel from '$lib/components/home/HomeInnerPanel.svelte';
+	import HomeInnerPanel from '#lib/components/home/HomeInnerPanel.svelte';
 </script>
 
 <section class="card" aria-labelledby="professional-profile-head">

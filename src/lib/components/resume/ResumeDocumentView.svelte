@@ -3,7 +3,7 @@
 		ResumeDocumentBlock,
 		ResumeDocumentContactItem,
 		ResumeDocumentSection
-	} from '$lib/content/resume-documents';
+	} from '#lib/content/resume-documents';
 
 	type Props = {
 		heading: string;

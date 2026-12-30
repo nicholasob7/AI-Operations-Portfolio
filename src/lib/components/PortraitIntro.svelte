@@ -19,7 +19,7 @@
 		registerAutomaticPortraitIntroMount,
 		subscribePortraitIntroReplay,
 		type PortraitIntroHandoff
-	} from '$lib/portrait-intro';
+	} from '#lib/portrait-intro';
 
 	type Props = {
 		src: string | null;
@@ -196,8 +196,7 @@
 {#if visible && activeSrc}
 	{#key overlayInstance}
 		<div
-			class:portrait-intro-overlay-fading={fading}
-			class="portrait-intro-overlay"
+			class={['portrait-intro-overlay', { 'portrait-intro-overlay-fading': fading }]}
 			style:--portrait-intro-ease={portraitIntroEase}
 			style:--portrait-intro-fade-duration={portraitIntroFadeDuration}
 			aria-hidden="true"

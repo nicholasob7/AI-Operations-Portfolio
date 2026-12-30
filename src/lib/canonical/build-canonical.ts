@@ -1,14 +1,14 @@
-import { evidenceNodes } from '$lib/content/evidence-nodes';
-import { personProfile } from '$lib/content/person-profile';
+import { evidenceNodes } from '#lib/content/evidence-nodes';
+import { personProfile } from '#lib/content/person-profile';
 import {
 	projectionIdsMissingGuidance,
 	projectionSelectionGuidanceById
-} from '$lib/content/projection-guidance';
-import { practiceAreas } from '$lib/content/practice-areas';
+} from '#lib/content/projection-guidance';
+import { practiceAreas } from '#lib/content/practice-areas';
 import {
 	getMachineVisibleResumeProjections,
 	resumeProjectionRegistryVersion
-} from '$lib/content/resume-projections';
+} from '#lib/content/resume-projections';
 import type {
 	DisplayPeriod,
 	EvidenceNode,
@@ -16,8 +16,8 @@ import type {
 	PracticeArea,
 	ProjectionSelectionGuidance,
 	PublicLink
-} from '$lib/content/types';
-import { canonicalOrigin, toCanonicalUrl } from '$lib/site';
+} from '#lib/content/types';
+import { canonicalOrigin, toCanonicalUrl } from '#lib/site';
 
 type CanonicalRoute = {
 	path: string;

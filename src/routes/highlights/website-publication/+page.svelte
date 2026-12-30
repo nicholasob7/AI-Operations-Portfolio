@@ -1,8 +1,8 @@
 <script lang="ts">
-	import HighlightContentPage from '$lib/components/HighlightContentPage.svelte';
-	import { websitePublicationContent } from '$lib/content/highlight-content';
-	import { resolveEntrySurface } from '$lib/entry-surfaces';
-	import type { DestinationAction } from '$lib/components/DestinationActions.svelte';
+	import HighlightContentPage from '#lib/components/HighlightContentPage.svelte';
+	import { websitePublicationContent } from '#lib/content/highlight-content';
+	import { resolveEntrySurface } from '#lib/entry-surfaces';
+	import type { DestinationAction } from '#lib/components/DestinationActions.svelte';
 
 	const websitePublicationEntrySurface = resolveEntrySurface('websitePublication');
 	const websitePublicationTitle = "Website Publication | Nicko O'Brien";

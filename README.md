@@ -204,7 +204,7 @@ For changes affecting public surfaces:
 The repository currently declares:
 
 - `.nvmrc`: `22`
-- `package.json` engines: `node >=22.12.0`
+- `package.json` engines: `node >=22.17.0`
 
 This is the repository-declared Node requirement.
 

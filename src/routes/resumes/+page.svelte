@@ -1,20 +1,20 @@
 <script lang="ts">
 	import { beforeNavigate } from '$app/navigation';
-	import DestinationActions, { type DestinationAction } from '$lib/components/DestinationActions.svelte';
-	import PortraitIntro, { type PortraitIntroState } from '$lib/components/PortraitIntro.svelte';
-	import { browser } from '$app/environment';
+	import DestinationActions, { type DestinationAction } from '#lib/components/DestinationActions.svelte';
+	import PortraitIntro, { type PortraitIntroState } from '#lib/components/PortraitIntro.svelte';
+	const browser = typeof window !== 'undefined';
 	import {
 		resumeCurrentEmploymentLocationPeriodLine,
 		resumeCurrentEmploymentRoleLine
-	} from '$lib/content/resume';
-	import { getHumanVisibleResumeProjections } from '$lib/content/resume-projections';
-	import { getEntryImage, isPortraitEntry, resolveEntrySurface } from '$lib/entry-surfaces';
+	} from '#lib/content/resume';
+	import { getHumanVisibleResumeProjections } from '#lib/content/resume-projections';
+	import { getEntryImage, isPortraitEntry, resolveEntrySurface } from '#lib/entry-surfaces';
 	import {
 		setPortraitIntroHandoff,
 		shouldReplayResumePortraitOnHomeEntry,
 		willAutoRunPortraitIntro
-	} from '$lib/portrait-intro';
-	import { canonicalOrigin } from '$lib/site';
+	} from '#lib/portrait-intro';
+	import { canonicalOrigin } from '#lib/site';
 	import { onMount } from 'svelte';
 
 	const resumeTitle = "Nicholas Francis O'Brien | Resume Versions";
@@ -106,10 +106,7 @@
 
 <main
 	id="resume-top"
-	class:resume-intro-content-boot={resumeIntroBooting}
-	class:resume-intro-content-hidden={showResumePortraitOverlay && !fadeResumePortraitOverlay}
-	class:resume-intro-content-crossfading={fadeResumePortraitOverlay}
-	class="resume-page"
+	class={['resume-page', { 'resume-intro-content-hidden': showResumePortraitOverlay && !fadeResumePortraitOverlay, 'resume-intro-content-boot': resumeIntroBooting, 'resume-intro-content-crossfading': fadeResumePortraitOverlay }]}
 >
 	<DestinationActions
 		actions={resumeActions}

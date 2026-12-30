@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	const browser = typeof window !== 'undefined';
 	import { page } from '$app/state';
 	import {
 		getCanonicalUrl,
 		getEntryImage,
 		isPortraitEntry,
 		resolveEntrySurface
-	} from '$lib/entry-surfaces';
-	import { canonicalOrigin } from '$lib/site';
-	import PortraitIntro, { type PortraitIntroState } from '$lib/components/PortraitIntro.svelte';
-	import { requestPortraitIntroReplay } from '$lib/portrait-intro';
+	} from '#lib/entry-surfaces';
+	import { canonicalOrigin } from '#lib/site';
+	import PortraitIntro, { type PortraitIntroState } from '#lib/components/PortraitIntro.svelte';
+	import { requestPortraitIntroReplay } from '#lib/portrait-intro';
 	import { onMount, tick } from 'svelte';
-	import IdentitySection from '$lib/components/home/IdentitySection.svelte';
-	import Resumes from '$lib/components/home/Resumes.svelte';
-	import ProfessionalProfileSection from '$lib/components/home/ProfessionalProfileSection.svelte';
-	import ProfileTail from '$lib/components/home/ProfileTail.svelte';
-	import Highlights from '$lib/components/home/Highlights.svelte';
+	import IdentitySection from '#lib/components/home/IdentitySection.svelte';
+	import Resumes from '#lib/components/home/Resumes.svelte';
+	import ProfessionalProfileSection from '#lib/components/home/ProfessionalProfileSection.svelte';
+	import ProfileTail from '#lib/components/home/ProfileTail.svelte';
+	import Highlights from '#lib/components/home/Highlights.svelte';
 	import './home.css';
 
 	const homeTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
@@ -150,9 +150,7 @@
 />
 
 	<main
-		class:page-intro-content-crossfading={fadeHomepagePortraitOverlay}
-		class:page-intro-content-hidden={showHomepagePortraitOverlay && !fadeHomepagePortraitOverlay}
-		class="page"
+		class={['page', { 'page-intro-content-crossfading': fadeHomepagePortraitOverlay, 'page-intro-content-hidden': showHomepagePortraitOverlay && !fadeHomepagePortraitOverlay }]}
 	>
 	<section class="machine-profile-notice" aria-label="Machine-readable profile pointer">
 		<a

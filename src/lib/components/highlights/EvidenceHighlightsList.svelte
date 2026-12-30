@@ -1,7 +1,7 @@
 <script lang="ts">
-	import HomeInnerPanel from '$lib/components/home/HomeInnerPanel.svelte';
-	import { evidenceNodeById } from '$lib/content/evidence-nodes';
-	import { highlightsEntries } from '$lib/content/highlights';
+	import HomeInnerPanel from '#lib/components/home/HomeInnerPanel.svelte';
+	import { evidenceNodeById } from '#lib/content/evidence-nodes';
+	import { highlightsEntries } from '#lib/content/highlights';
 
 	type Props = {
 		navigationReady: boolean;
@@ -12,14 +12,13 @@
 
 <div class="evidence-highlights">
 		{#each highlightsEntries as entry}
-			{@const node = evidenceNodeById[entry.evidenceNodeId]}
+			{const node = $derived(evidenceNodeById[entry.evidenceNodeId])}
 			<HomeInnerPanel>
 				<h3>{'humanDisplayLabel' in node ? node.humanDisplayLabel ?? node.label : node.label}</h3>
 				<p class="evidence-summary">{node.summary}</p>
 			<a
 				aria-disabled={!navigationReady}
-				class:interaction-disabled={!navigationReady}
-				class={`cta cta-resume ${entry.ctaClass}`}
+				class={[`cta cta-resume ${entry.ctaClass}`, { 'interaction-disabled': !navigationReady }]}
 				data-sveltekit-preload-code="hover"
 				href={entry.href}
 				tabindex={navigationReady ? undefined : -1}
