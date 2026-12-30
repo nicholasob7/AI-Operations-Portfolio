@@ -7,7 +7,7 @@
 	const packageRedesignEntrySurface = resolveEntrySurface('packageRedesign');
 	const packageRedesignTitle = "Package Redesign | Nicko O'Brien";
 	const packageRedesignDescription =
-		'How I traced individual endpoint failures to a package-level conflict, redesigned the installation path, and validated the repaired package on a test device.';
+		'Detailed portfolio entry for the Package Redesign evidence highlight.';
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });

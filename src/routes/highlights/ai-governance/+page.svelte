@@ -7,7 +7,7 @@
 	const aiGovernanceEntrySurface = resolveEntrySurface('aiGovernance');
 	const aiGovernanceTitle = "AI Governance | Nicko O'Brien";
 	const aiGovernanceDescription =
-		'How I assign AI implementation and review to separate agents, check technical claims against their source, and verify generated files before release.';
+		'Detailed portfolio entry for the AI Governance evidence highlight.';
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });

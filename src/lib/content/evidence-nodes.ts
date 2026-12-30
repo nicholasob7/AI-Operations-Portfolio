@@ -153,30 +153,18 @@ export const evidenceNodes = [
 	{
 		id: 'deployment_investigation',
 		label: 'Deployment Investigation',
-		summary:
-			'The deployment reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
+		summary: 'The deployment reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
 		status: 'mixed_or_transitional',
-		practiceAreaIds: [
-			'support_practice',
-			'technical_operations_practice',
-			'documentation_delivery_evidence'
-		],
+		practiceAreaIds: ['support_practice', 'technical_operations_practice', 'documentation_delivery_evidence'],
 		projectionIds: allActiveProjectionIds,
 		route: '/highlights/deployment-investigation',
-		keywords: [
-			'deployment logs',
-			'endpoint management',
-			'detection rules',
-			'functional testing',
-			'escalation'
-		],
+		keywords: ['deployment logs', 'endpoint management', 'detection rules', 'functional testing', 'escalation'],
 		publicDetails: [
 			'Checked script execution and detection rules against the reported application behaviour.',
 			'Prepared diagnostic findings for the package owner. The final repair was unconfirmed.'
 		],
 		withheldDetailsNote: 'Internal identifiers, application names and deployment settings are omitted.',
-		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
-		period: november2026Period
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld'
 	},
 	{
 		id: 'multi_user_disruption',
@@ -298,7 +286,7 @@ export const evidenceNodes = [
 		id: 'endpoint_remediation',
 		label: 'Endpoint Remediation',
 		summary:
-			'I reproduced an application failure, built a fix and tested which files could be safely regenerated. The script went into production for individual devices.',
+			'AI-assisted endpoint remediation development, validation, production use, and controlled translation of incident results into broader technical investigation.',
 		status: 'complete',
 		practiceAreaIds: [
 			'technical_operations_practice',
@@ -329,7 +317,7 @@ export const evidenceNodes = [
 		id: 'package_redesign',
 		label: 'Package Redesign',
 		summary:
-			'The fix worked on its own but failed inside the installer. I used that difference to guide the package repair and tested the result on a dedicated device.',
+			'Package redesign and migration stabilization work derived from validated remediation logic and test-device confirmation.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'technical_operations_practice',
@@ -345,12 +333,12 @@ export const evidenceNodes = [
 			'change tracking',
 			'test-device validation',
 			'controlled deployment',
-			'evidence folder'
+			'agent-readable evidence directory'
 		],
 		publicDetails: [
 			'Validated remediation logic translated into package-level controls.',
 			'Test-device package redesign reached successful validation.',
-			'Written up as an evidence folder holding the design, the reasons for each choice, the supporting evidence and the deployment implications.',
+			'Structured as an agent-readable evidence directory so another reviewer could inspect the package path, rationale, supporting evidence, deployment implications, and change-review information.',
 			'Prepared review, change, and audit-ready framing for later rollout stages.'
 		],
 		withheldDetailsNote:
@@ -388,7 +376,7 @@ export const evidenceNodes = [
 		id: 'website_publication',
 		label: 'Website Publication',
 		summary:
-			'I built this site to generate three distinct résumés from shared records. I verify the downloads against the approved files after deployment.',
+			'Static publication discipline, machine-readable surface design, and controlled public delivery for the professional profile site itself.',
 		status: 'active',
 		practiceAreaIds: ['documentation_delivery_evidence', 'ai_process_improvement_practice'],
 		projectionIds: ['ai_process'],
