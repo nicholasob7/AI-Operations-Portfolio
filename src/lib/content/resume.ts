@@ -230,7 +230,7 @@ export const activeProjectActive = [
 ];
 
 export const delegatedScope = [
-	'I manage the printer queue serviced by a major external vendor.',
+	'Was the subject matter expert for the printer queue serviced by a major external vendor.',
 	'Supported a printer vendor transition through vendor liaison and project work.',
 	'Resolved printer configuration issues beyond normal front-line scope.',
 	'Reduced avoidable escalation.',
@@ -471,7 +471,7 @@ titleWithPeriod: `${resumePreviousEmploymentRoleLine} | ${resumePreviousEmployme
 
 export const itSupportServiceResponsibilities = [
 'Served as the subject matter expert for privileged access requests covering local administrators, shared accounts and external users.',
-'Managed the printer support queue and coordinated with the external provider during a vendor transition.',
+'Was the subject matter expert for the printer support queue and coordinated with the external provider during a vendor transition.',
 'Resolved printer configuration issues beyond the usual front-line scope.'
 ];
 
