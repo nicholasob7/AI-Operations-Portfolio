@@ -21,10 +21,9 @@
 	const homeTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
 	const homeSocialTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
 	const homeDescription =
-		"Professional profile of Nicko O'Brien with role-specific resumes, bounded public evidence, and a canonical profile and projection index.";
-	const homeSocialDescription =
-		'AI-forward enterprise IT operations and process improvement profile, with support foundation, technical operations evidence, and an approved endpoint remediation script used in production.';
-	const homeEntrySurface = resolveEntrySurface('home');
+"Nicko O’Brien, Service Desk Engineer at BNZ. Explore my work in enterprise support, PowerShell automation, deployment testing and AI-assisted investigation.";
+const homeSocialDescription = homeDescription;
+const homeEntrySurface = resolveEntrySurface('home');
 	const homeEntryImage = getEntryImage(homeEntrySurface);
 	const homeSocialImage = homeEntryImage ? `${canonicalOrigin}${homeEntryImage}` : null;
 	const homeUsesPortraitEntry = isPortraitEntry(homeEntrySurface);
@@ -152,35 +151,25 @@
 	<main
 		class={['page', { 'page-intro-content-crossfading': fadeHomepagePortraitOverlay, 'page-intro-content-hidden': showHomepagePortraitOverlay && !fadeHomepagePortraitOverlay }]}
 	>
-	<section class="machine-profile-notice" aria-label="Machine-readable profile pointer">
-		<a
-			href="/canonical.json"
-			rel="alternate noopener noreferrer"
-			target="_blank"
-			type="application/json"
-			>Machine readers: start with /canonical.json. It is the authoritative structured profile
-			and resume projection index for this site.</a
-		>
-	</section>
-
 	<IdentitySection
 		navigationReady={homepageInteractionReady}
 	/>
 	<div class="section-divider" aria-hidden="true"></div>
 
-	<ProfessionalProfileSection />
-	<div class="section-divider" aria-hidden="true"></div>
+	<Resumes navigationReady={homepageInteractionReady} showIndex />
+<div class="section-divider" aria-hidden="true"></div>
 
-	<Resumes
+<ProfessionalProfileSection />
+<div class="section-divider" aria-hidden="true"></div>
+
+<Highlights
 		navigationReady={homepageInteractionReady}
 	/>
 	<div class="section-divider" aria-hidden="true"></div>
 
-	<Highlights
-		navigationReady={homepageInteractionReady}
-	/>
-	<div class="section-divider" aria-hidden="true"></div>
-
-	<ProfileTail entrySettled={homepageInteractionReady} {returnToTop} />
+	<div class="machine-profile-notice">
+<a href="/canonical.json" rel="alternate" type="application/json">Machine-readable profile (JSON)</a>
+</div>
+<ProfileTail entrySettled={homepageInteractionReady} {returnToTop} />
 	<div class="page-end-spacer" aria-hidden="true"></div>
 </main>
