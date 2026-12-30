@@ -21,7 +21,7 @@ export const highlightsEntries: HighlightsEntry[] = [
 	{
 		evidenceNodeId: 'deployment_investigation',
 		href: '/highlights/deployment-investigation',
-		ctaLabel: 'Deployment Investigation',
+		ctaLabel: 'Intune Investigation',
 		ctaClass: 'deployment-investigation-cta'
 	},
 	{
