@@ -58,11 +58,11 @@ export const personProfile = {
 	name: "Nicholas Francis O'Brien",
 	displayName: "Nicko O'Brien",
 	location: resumeLocation,
-	headline: 'IT operations, automation and AI',
+	headline: 'AI-Forward IT Operations and Process Improvement',
 	summary: [
-		'Service Desk Engineer at BNZ with enterprise support experience since November 2022. I investigate Windows authentication and Intune deployments and verify repairs through functional tests.',
+		'Service Desk Engineer at BNZ with enterprise support experience since November 2022.',
 		'At NTT DATA, used AI-assisted research and PowerShell scripting to resolve individual endpoint failures in production.',
-		'My independent projects include coordinating AI agents in Eliora and automating résumé generation with SvelteKit and TypeScript.'
+		'Independent projects include coordinating AI agents to implement and review portfolio changes.'
 	],
 	publicLinks: personProfilePublicLinks,
 	currentEmployment: resumeCurrentEmployment,

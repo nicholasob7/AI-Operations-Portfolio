@@ -42,7 +42,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 			'IT Support Analyst'
 		],
 		summary:
-			'At BNZ, I restored access after a sign-in failure. At NTT DATA, I handled privileged access requests and helped my team sustain at least 90% first-contact resolution.',
+			'Front-line enterprise support projection for incident handling, service requests, Microsoft administration, identity and access work, endpoint troubleshooting, and escalation judgment.',
 		htmlPath: '/resumes/it-support',
 		pdfPath: '/resumes/Nicholas_OBrien_Resume_IT_Support.pdf?v=6eedcb13aad3',
 		humanVisible: true,
@@ -64,7 +64,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 			'Deployment Support'
 		],
 		summary:
-			'See how I traced an Intune deployment that reported success while the application still failed, and how I tested an SAP installer repair.',
+			'Operational support projection for endpoint remediation, application support, deployment troubleshooting, privileged access handling, package-level investigation, and structured improvement work.',
 		htmlPath: '/resumes/technical-operations',
 		pdfPath: '/resumes/Nicholas_OBrien_Resume_Technical_Operations.pdf?v=7c5e1c8d34a4',
 		humanVisible: true,
@@ -83,10 +83,10 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 			'AI Operations',
 			'Process Improvement',
 			'Technical Analyst',
-			'Workflow Automation'
+			'Automation-Adjacent Operations'
 		],
 		summary:
-			'I use AI to compare incidents and plan diagnostic checks. In independent projects, I coordinate agents and automate document generation.',
+			'AI-forward operations projection for workflow mapping, troubleshooting analysis, documentation, remediation design, and turning recurring support issues into repeatable operational outputs.',
 		htmlPath: '/resumes/ai-process',
 		pdfPath: '/resumes/Nicholas_OBrien_Resume_AI_Process.pdf?v=dbe36ea34dbb',
 		humanVisible: true,

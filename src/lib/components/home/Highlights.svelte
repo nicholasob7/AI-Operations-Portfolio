@@ -14,7 +14,7 @@
 
 <section class="card" aria-labelledby="highlights-head">
 	<div class="section-flow">
-		<h2 id="highlights-head" tabindex="-1">Selected work</h2>
+		<h2 id="highlights-head" tabindex="-1">Selected Evidence Highlights</h2>
 		<HomeInnerPanel>
 			<p>{homepageHighlightsGatewayCopy}</p>
 			<a
@@ -23,7 +23,7 @@
 				href={highlightsIndexRoute}
 				tabindex={navigationReady ? undefined : -1}
 			>
-				View examples
+				Highlights
 			</a>
 		</HomeInnerPanel>
 	</div>

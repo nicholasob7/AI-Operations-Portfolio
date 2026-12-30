@@ -151,25 +151,35 @@ const homeEntrySurface = resolveEntrySurface('home');
 	<main
 		class={['page', { 'page-intro-content-crossfading': fadeHomepagePortraitOverlay, 'page-intro-content-hidden': showHomepagePortraitOverlay && !fadeHomepagePortraitOverlay }]}
 	>
+	<section class="machine-profile-notice" aria-label="Machine-readable profile pointer">
+		<a
+			href="/canonical.json"
+			rel="alternate noopener noreferrer"
+			target="_blank"
+			type="application/json"
+			>Machine readers: start with /canonical.json. It is the authoritative structured profile
+			and resume projection index for this site.</a
+		>
+	</section>
+
 	<IdentitySection
 		navigationReady={homepageInteractionReady}
 	/>
 	<div class="section-divider" aria-hidden="true"></div>
 
-	<Resumes navigationReady={homepageInteractionReady} showIndex />
-<div class="section-divider" aria-hidden="true"></div>
+	<ProfessionalProfileSection />
+	<div class="section-divider" aria-hidden="true"></div>
 
-<ProfessionalProfileSection />
-<div class="section-divider" aria-hidden="true"></div>
-
-<Highlights
+	<Resumes
 		navigationReady={homepageInteractionReady}
 	/>
 	<div class="section-divider" aria-hidden="true"></div>
 
-	<div class="machine-profile-notice">
-<a href="/canonical.json" rel="alternate" type="application/json">Machine-readable profile (JSON)</a>
-</div>
-<ProfileTail entrySettled={homepageInteractionReady} {returnToTop} />
+	<Highlights
+		navigationReady={homepageInteractionReady}
+	/>
+	<div class="section-divider" aria-hidden="true"></div>
+
+	<ProfileTail entrySettled={homepageInteractionReady} {returnToTop} />
 	<div class="page-end-spacer" aria-hidden="true"></div>
 </main>
