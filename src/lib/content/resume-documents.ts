@@ -19,7 +19,6 @@ import {
 	aiPortfolioDelivery,
 	aiProcessSelfDirectedWork,
 	aiProcessSummary,
-	aiProcessSupportingFoundation,
 	aiProcessWorkflowImprovement,
 	itSupportCompactQualifications,
 	itSupportCoreSkillLines,
@@ -92,10 +91,9 @@ export type ResumeProjectionDocument = {
 	contactItems: ResumeDocumentContactItem[];
 };
 
-const primaryContactIds = new Set(['email', 'linkedin', 'github']);
-
+// The web resume page renders every public link defined on the profile, in profile order.
+// The PDF renderer prints the same links plus the location line, so both surfaces carry one set.
 const resumeDocumentContactItems: ResumeDocumentContactItem[] = personProfilePublicLinks
-	.filter((item) => primaryContactIds.has(item.id))
 	.map((item) => ({
 		id: item.id,
 		label: item.label,
@@ -290,7 +288,7 @@ const buildAiProcessDocument = (): ResumeProjectionDocument => {
 				blocks: [
 					evidenceGroup([
 						{ title: 'Eliora — Multi-agent coordination', items: aiProcessSelfDirectedWork },
-						{ title: 'Portfolio automation', items: aiPortfolioDelivery }
+						{ title: 'Website Publication', items: aiPortfolioDelivery }
 					])
 				]
 			},
@@ -299,7 +297,6 @@ const buildAiProcessDocument = (): ResumeProjectionDocument => {
 				title: 'Professional Experience',
 				blocks: [
 					buildEmploymentGroup(bnzProcessEvidence, [
-						...aiProcessSupportingFoundation,
 						...aiProcessWorkflowImprovement
 					])
 				]

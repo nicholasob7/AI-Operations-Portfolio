@@ -44,7 +44,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'At BNZ, I restored access after a sign-in failure. At NTT DATA, I handled privileged access requests and helped my team sustain at least 90% first-contact resolution.',
 		htmlPath: '/resumes/it-support',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_IT_Support.pdf?v=4a5e28c3d35c',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_IT_Support.pdf?v=6eedcb13aad3',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,
@@ -66,7 +66,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'See how I traced an Intune deployment that reported success while the application still failed, and how I tested an SAP installer repair.',
 		htmlPath: '/resumes/technical-operations',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_Technical_Operations.pdf?v=1309622962b4',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_Technical_Operations.pdf?v=7c5e1c8d34a4',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,
@@ -77,7 +77,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		status: 'active',
 		slug: 'ai-process',
 		label: 'AI / Process Improvement',
-		roleFamily: 'AI-assisted operations and process improvement',
+		roleFamily: 'AI and process improvement through AI-assisted investigation and workflow verification',
 		roleTargets: [
 			'AI / Process Improvement',
 			'AI Operations',
@@ -88,7 +88,7 @@ export const resumeProjectionRegistry: ResumeProjection[] = [
 		summary:
 			'I use AI to compare incidents and plan diagnostic checks. In independent projects, I coordinate agents and automate document generation.',
 		htmlPath: '/resumes/ai-process',
-		pdfPath: '/resumes/Nicholas_OBrien_Resume_AI_Process.pdf?v=e69560859e2a',
+		pdfPath: '/resumes/Nicholas_OBrien_Resume_AI_Process.pdf?v=dbe36ea34dbb',
 		humanVisible: true,
 		machineVisible: true,
 		canonicalPriority: 1,

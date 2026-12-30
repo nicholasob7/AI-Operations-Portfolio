@@ -125,7 +125,7 @@ export const resumeBauClientSupportBullets = [
 
 export const bnzTechnicalEvidence = [
 	'Investigate device health and application deployment issues in a banking environment serving approximately 8,000 users.',
-	'Traced an Intune repair through detection rules and execution logs. PowerShell returned exit code 0, but the application still failed its functional test.',
+	'Traced the packaged application deployment in Intune Management Extension logs and checked the detection rules. PowerShell returned exit code 0, but the expected completion markers were missing and the same file types still failed to open.',
 	'Documented the missing completion markers and failed test for the package owner.',
 	'Compared application dependencies and configuration across replacement devices to narrow down possible causes.'
 ];
@@ -133,7 +133,6 @@ export const bnzTechnicalEvidence = [
 export const bnzProcessEvidence = [
 	'Support approximately 8,000 BNZ users in a heightened-security banking environment.',
 	'Compare past incidents and test AI suggestions against endpoint evidence before recording findings in ServiceNow.',
-	'Structure prompts around known facts, open questions and completed checks to identify the next diagnostic step.',
 	'Correlated reports from several users and recommended assessing a possible service disruption before repeating local fixes.'
 ];
 
@@ -219,7 +218,7 @@ export const activeProjectCompleted = [
 	'This involved AI-assisted research and coding.',
 	'Observed application behaviour under different conditions.',
 	'Tested approaches and script versions on a dedicated test device.',
-	'The script passed validation and entered production for individual endpoint failures.',
+	'The script passed validation and the required approval process, then entered production for individual endpoint failures.',
 	'L2 bundling with the existing install package failed.',
 	'Used remediation results to identify package-level deployment issues requiring further redesign.',
 	'This led to investigation of the install package itself.'
@@ -351,10 +350,7 @@ export const technicalSkills: ResumeSkillGroup[] = [
 			'Intune',
 			'hardware',
 			'compliance',
-			'BitLocker recovery',
 			'Windows support',
-			'drivers',
-			'disk space',
 			'device administration'
 		]
 	},
@@ -418,13 +414,16 @@ export const technicalSkills: ResumeSkillGroup[] = [
 	}
 ];
 
-export const qualifications = [
-	'AWS Certified Cloud Practitioner',
+// One list serves the canonical profile and all three role-specific resumes.
+export const resumeQualifications = [
+	'AWS Certified Cloud Practitioner — Amazon Web Services',
 	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'Bachelor of Arts, History and Political Science — Griffith University',
+	'Bachelor of Arts (History and Political Science) — Griffith University',
 	'NTT internal certifications, including AI training',
 	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
 ];
+
+export const qualifications = resumeQualifications;
 
 export type ItSupportCompactExperienceBlock = {
 	stageId: ResumeProgressionStageId;
@@ -440,7 +439,7 @@ export const itSupportCoreSkillLines = [
 	'Service operations: ServiceNow, Jira Service Management; ITSM, incident/request ownership, escalation, SLA handling',
 	'Microsoft administration: Microsoft 365 (M365) admin center, Intune, Entra ID (Azure AD), Exchange Online; identity, licensing, compliance, endpoint, app, messaging support',
 	'Directory/access: Active Directory; account lifecycle, local/admin/privileged/service/shared/external access, security groups',
-	'Endpoint and network support: Windows 10/11, BitLocker recovery, drivers, packaged applications, DNS and connectivity',
+	'Endpoint and network support: Windows 10/11, packaged applications, DNS and connectivity',
 	'Technical tooling: remote support, knowledge bases, PowerShell scripting, Microsoft 365 Copilot, Atlassian Rovo, GitHub Copilot'
 ];
 
@@ -452,7 +451,8 @@ export const itSupportRelevantExperience: ItSupportCompactExperienceBlock[] = [
 			'Manage incidents and requests across Windows, Microsoft 365, identity and access in a heightened-security environment.',
 'Restored application access by checking domain connectivity, Kerberos tickets and the sign-in credentials in use.',
 'Compared reports from several users and recommended escalation when the symptoms suggested a wider disruption.',
-'Keep users informed of specialist ownership and document completed checks so the next team can continue the investigation.'
+'Keep users informed of specialist ownership and document completed checks so the next team can continue the investigation.',
+'Traced an application deployment through Intune detection rules and execution logs, then recorded the missing completion markers for the package owner.'
 ]
 },
 {
@@ -475,12 +475,7 @@ export const itSupportServiceResponsibilities = [
 'Resolved printer configuration issues beyond the usual front-line scope.'
 ];
 
-export const itSupportCompactQualifications = [
-	'AWS Certified Cloud Practitioner — Amazon Web Services',
-	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'Bachelor of Arts (History and Political Science) — Griffith University',
-	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
-];
+export const itSupportCompactQualifications = resumeQualifications;
 
 export const technicalOperationsSummary = [
 	'I investigate how software behaves on individual devices and during deployment. I use Intune logs, PowerShell and functional tests to isolate faults and determine whether a repair works beyond the test environment.'
@@ -488,7 +483,7 @@ export const technicalOperationsSummary = [
 
 export const technicalOperationsSelectedDelivery = [
 	'Reproduced a recurring application failure on a test device. Tested which files the repair could regenerate and which it had to preserve.',
-	'Built a PowerShell script that passed validation and entered production for individual endpoint failures.',
+	'Built a PowerShell script that passed validation and the required approval process, then entered production for individual endpoint failures.',
 	'The fix failed when bundled with the installer. I compared the two execution paths and used the findings to guide the package redesign.'
 ];
 
@@ -511,15 +506,10 @@ export const technicalOperationsSupportingFoundation = [
 	'Used GitHub Copilot in VS Code to repair an SAP installation package and validated the package on a test device.'
 ];
 
-export const technicalOperationsCompactQualifications = [
-	'AWS Certified Cloud Practitioner — Amazon Web Services',
-	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'Bachelor of Arts (History and Political Science) — Griffith University',
-	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
-];
+export const technicalOperationsCompactQualifications = resumeQualifications;
 
 export const aiProcessSummary = [
-	'I design AI-assisted workflows for incident investigation and technical review. I structure the information an agent receives, define what a successful result must demonstrate and check its output against the original evidence.'
+	'I design AI-assisted workflows for incident investigation and technical review, and I coordinate AI agents in my own projects. I structure prompts around known facts, open questions and completed checks, define what a successful result must demonstrate and verify its output against the original evidence. I also built the SvelteKit and TypeScript site that generates this résumé and a machine-readable profile from shared records.'
 ];
 
 export const aiPortfolioDelivery = [
@@ -534,30 +524,20 @@ export const aiProcessSelfDirectedWork = [
 
 export const aiProcessWorkflowImprovement = [
 	'Linked related incidents and used bulk updates to track recurring issues across tickets.',
-	'Combined AI-assisted research with controlled testing to develop a PowerShell fix for individual endpoints. The script entered production.',
+	'Combined AI-assisted research with controlled testing to develop a PowerShell fix for individual endpoints. The script passed the required approval process and entered production.',
 	'Turned the tested procedure into guidance that my manager endorsed for other support teams.'
 ];
 
 export const aiProcessMethodLines = [
 	'Investigation: incident comparison, structured prompting, hypothesis testing and verification against logs and user reports',
-	'Process improvement: workflow mapping, ticket linkage, reusable troubleshooting guidance and escalation criteria',
+	'Process improvement: ticket linkage, bulk updates, reusable troubleshooting guidance and escalation criteria',
 	'AI coordination: task definition, independent review, version control and output verification',
 	'Technical tools: PowerShell, Intune, ServiceNow, Jira Service Management, Git, SvelteKit and TypeScript',
 	'AI platforms used include Microsoft 365 Copilot, Atlassian Rovo and GitHub Copilot in VS Code'
-];
-
-export const aiProcessSupportingFoundation = [
-	'Used Atlassian Rovo to investigate Jira Service Management tickets in an enterprise environment supporting 5,000+ users.',
-	'Used GitHub Copilot in VS Code during an SAP installation package repair and validated the result on a test device.'
 ];
 
 export const aiProcessProfessionalDevelopment = [
 	'Microsoft 365 Copilot — Eight advanced interactive modules completed, 39/40 (97.5%) on first-attempt knowledge checks.'
 ];
 
-export const aiProcessCompactQualifications = [
-	'AWS Certified Cloud Practitioner — Amazon Web Services',
-	'AWS Foundations of Cloud Computing — Unitec / Te Pūkenga',
-	'Bachelor of Arts (History and Political Science) — Griffith University',
-	'NTT internal training via Skillsoft Percipio, including Azure AI, AI development, Microsoft Azure Fundamentals preparation, service management, security awareness, and enterprise IT support coursework'
-];
+export const aiProcessCompactQualifications = resumeQualifications;

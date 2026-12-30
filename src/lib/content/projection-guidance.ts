@@ -66,7 +66,7 @@ export const projectionSelectionGuidance = [
 	},
 	{
 		projectionId: 'ai_process',
-		roleFamily: 'AI-assisted operations and process improvement',
+		roleFamily: 'AI and process improvement through AI-assisted investigation and workflow verification',
 		selectionSummary:
 			'Suited to AI-assisted operational analysis, process improvement, documentation quality, remediation design, and converting recurring issues into repeatable outputs.',
 		roleTargets: [
