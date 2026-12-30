@@ -5,10 +5,10 @@ export const highlightsIndexRoute = '/highlights';
 export const highlightsPageTitle = 'Evidence Highlights';
 
 export const highlightsPageSummary =
-	'This index gathers the public evidence routes linked from the homepage.';
+	'Examples of incident investigation, deployment testing, AI coordination and software delivery.';
 
 export const homepageHighlightsGatewayCopy =
-	'Selected evidence from support work, technical operations, AI governance, and publication delivery is grouped in one highlights index.';
+	'Explore the Intune investigation, the PowerShell and SAP repairs, and my independent work in AI coordination and website automation.';
 
 export type HighlightsEntry = {
 	evidenceNodeId: EvidenceNodeId;

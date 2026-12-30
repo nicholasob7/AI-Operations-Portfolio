@@ -7,7 +7,7 @@
 	const websitePublicationEntrySurface = resolveEntrySurface('websitePublication');
 	const websitePublicationTitle = "Website Publication | Nicko O'Brien";
 	const websitePublicationDescription =
-		'Evidence highlight for website publication, canonical JSON, public route structure, interaction controls, and static delivery.';
+		'How I built a SvelteKit portfolio, generated three tailored résumés and verified the published downloads.';
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });
