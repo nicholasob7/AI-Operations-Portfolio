@@ -414,51 +414,53 @@ export const websitePublicationContent: HighlightContent = {
 
 
 export const authenticationRecoveryContent: HighlightContent = {
-	title: 'Authentication Recovery',
+	title: 'Identity, Authentication and Secure Enterprise Access',
 	titleId: 'authentication-recovery-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'authentication recovery evidence',
+	eyebrow: 'BNZ · Case Study',
+	ariaLabel: 'Identity, Authentication and Secure Enterprise Access',
 	highlightDetailText: true,
-	standfirst:
-		'An enterprise application refused access after a password change. I traced the sign-in path, protected a working credential and restored access without a lockout.',
+	standfirst: 'One employee could unlock Windows after a password change but couldn’t sign in to a work application. Another couldn’t start the software needed to connect remotely. Finding where each person lost access determined what I did next.',
 	sections: [
 		{
-			title: 'What happened',
+			title: 'Protecting the sign-in that still worked',
 			blocks: [
 				{
 					type: 'paragraph',
-					text: 'After a password change, an enterprise application refused access. Windows sign-in restrictions, cached sign-in tickets and a corporate network status error appeared at the same time, so the fault could have been in the account, the device or the network.'
+					text: 'In a banking environment supporting around 8,000 internal users, a sign-in problem can involve the device, the corporate network and the application itself. Changing several things at once can leave an employee with fewer ways to get back to work.'
+				},
+				{
+					type: 'paragraph',
+					text: 'The first employee could still use their Windows PIN. That gave us a working session from which to investigate the application failure. I kept the PIN in place because disturbing it risked locking the employee out of the laptop as well.'
 				}
 			]
 		},
 		{
-			title: 'What I checked',
+			title: 'Following the sign-in from Windows to the application',
 			blocks: [
 				{
-					type: 'list',
-					items: [
-						'How the device was discovering its domain and which sign-in context it was holding.',
-						'Cached sign-in tickets and the credential prompt presented by the application access gateway.',
-						'The corporate network status reported at the same moment.'
-					]
+					type: 'paragraph',
+					text: 'I checked whether Windows could locate the corporate domain and reviewed the Kerberos tickets cached on the laptop. These tickets let an employee prove their identity to network services without entering a password each time. A working PIN alone couldn’t tell me whether those services would recognise the account.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I also examined the application’s credential prompt. Once corporate connectivity returned and Windows held Kerberos tickets again, I used the domain name together with the username at the prompt. The employee regained access to the application.'
 				}
 			]
 		},
 		{
-			title: 'What I left alone',
+			title: 'When the connection fails before sign-in',
 			blocks: [
 				{
 					type: 'paragraph',
-					text: 'A working PIN was still accepted, so I did not test alternatives that risked a lockout and would have removed the remaining route into the account.'
-				}
-			]
-		},
-		{
-			title: 'Outcome',
-			blocks: [
+					text: 'In the second case, a remote employee couldn’t launch the security client required to reach work services. The immediate question was whether the laptop could establish a secure connection at all.'
+				},
 				{
 					type: 'paragraph',
-					text: 'Corporate connectivity and sign-in tickets returned, and application access was restored with domain-format credentials and remembered credentials. Other sign-in outcomes were not confirmed, so I report only what was observed.'
+					text: 'I checked how the device was registered, reviewed its management status in Windows and Intune, and examined what happened when the employee used a one-time code. I shared those findings with the endpoint specialists so we could address the client on that device.'
+				},
+				{
+					type: 'paragraph',
+					text: 'We arranged for an approved repair package to appear in the employee’s Company Portal. The device recorded the installation and restart. The remaining check was for the employee to launch the client and connect to the services they needed.'
 				}
 			]
 		}
@@ -466,216 +468,103 @@ export const authenticationRecoveryContent: HighlightContent = {
 };
 
 export const deploymentInvestigationContent: HighlightContent = {
-	title: 'Intune Deployment Investigation',
+	title: 'Enterprise Endpoint Engineering and Application Diagnostics',
 	titleId: 'deployment-investigation-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'Intune deployment investigation',
+	eyebrow: 'BNZ · Case Study',
+	ariaLabel: 'Enterprise Endpoint Engineering and Application Diagnostics',
+	highlightDetailText: true,
+	standfirst: 'Company Portal reported a successful repair, yet an employee still couldn’t open HEIF photos. On another laptop, a database connection failed after a device replacement. In both investigations I needed a reliable way to tell what was working.',
 	sections: [
 		{
-			title: 'The application still failed',
-			blocks: [{
-				type: 'paragraph',
-				text: 'The company software portal reported a successful repair, but the application still could not open the affected file formats.'
-			}]
+			title: 'Why the Photos repair looked successful',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'At BNZ, employees can use Company Portal to install or repair software on managed Windows devices. In this case the employee had already run the repair for Microsoft Photos. Running it again would tell us very little unless we knew what the portal was measuring.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I traced the repair through the Intune Management Extension logs. I matched the application identifiers to the deployment, reviewed the rules Intune used to detect the software and followed the PowerShell script that performed the repair.'
+				},
+				{
+					type: 'paragraph',
+					text: 'The script returned exit code 0, its signal for success. But the log entries I expected to see when the repair finished were missing. The employee still couldn’t use the HEIF and HEVC features that the repair was supposed to restore.'
+				}
+			]
 		},
 		{
-			title: 'What the logs established',
-			blocks: [{
-				type: 'paragraph',
-				text: 'I traced the deployment in the Intune Management Extension logs and checked the detection rules. The PowerShell script returned exit code 0. The expected completion markers were missing, and the same file types still failed to open.'
-			}]
+			title: 'Where the package owner could look next',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'A script can report success even when a component it calls fails to do its job. I gave the package owner the execution result, the missing log entries and the failed functional test. Together they pointed to a specific question for review. How did the script decide that each part of the repair had completed?'
+				}
+			]
 		},
 		{
-			title: 'Handover to the package owner',
-			blocks: [{
-				type: 'paragraph',
-				text: 'I documented the exit code, missing markers and failed functional test for the package owner. The script logic or a component it called needed further investigation. The available evidence did not establish the root cause or confirm a final repair.'
-			}]
+			title: 'Using a working laptop to challenge a diagnosis',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'In a separate case, an employee could connect to an Oracle database from their old laptop. On the replacement, SQL Developer couldn’t load a native Oracle library, a software component it needed to make the connection.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I initially suspected that the replacement was missing the Oracle client. The configuration on the working laptop challenged that explanation. I used it as a reference and compared Java versions, SQL Developer installations, software available through Company Portal and the settings that tell Oracle where to find the database.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I documented the comparison for the application specialist. It separated two questions that are easy to confuse during a laptop replacement. Was the required software present, and could SQL Developer find and load it in this configuration?'
+				}
+			]
 		}
 	]
 };
 
 export const multiUserDisruptionContent: HighlightContent = {
-	title: 'Multi-User Disruption',
+	title: 'Incident Investigation and AI-Assisted Technical Analysis',
 	titleId: 'multi-user-disruption-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'multi-user disruption evidence',
+	eyebrow: 'BNZ · Case Study',
+	ariaLabel: 'Incident Investigation and AI-Assisted Technical Analysis',
 	highlightDetailText: true,
-	standfirst:
-		'Five of six people on one team reported the same application error. I reproduced it, ruled out the local fix and recommended a wider incident assessment.',
+	standfirst: 'Five of the six people on one team reported the same secure connection error. I had reproduced it on a single laptop. The decision was whether to keep troubleshooting individual devices or escalate a potential service disruption.',
 	sections: [
 		{
-			title: 'The reports',
+			title: 'Establishing the scale of the problem',
 			blocks: [
 				{
 					type: 'paragraph',
-					text: 'People on the same team could not connect to an application, with errors at the secure connection layer. Five of the six members of the team reported it, and other users reported failures in different applications at the same time.'
-				}
-			]
-		},
-		{
-			title: 'What I did',
-			blocks: [
-				{
-					type: 'list',
-					items: [
-						'Reproduced the error rather than working from the description alone.',
-						'Checked general connectivity and the status of the security client on the device.',
-						'Ran the usual local remediation steps and recorded that they changed nothing.',
-						'Compared the reports across users to judge how far the fault reached.'
-					]
-				}
-			]
-		},
-		{
-			title: 'What I concluded',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'The shared pattern pointed to a common service rather than one laptop. I recommended a wider incident assessment and escalation instead of repeating the same endpoint work on each machine. The common root cause and the final restoration were not confirmed in the history available to me.'
-				}
-			]
-		}
-	]
-};
-
-export const remoteAccessRepairContent: HighlightContent = {
-	title: 'Remote Access Repair',
-	titleId: 'remote-access-repair-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'remote access repair evidence',
-	highlightDetailText: true,
-	standfirst:
-		'A remote user could not start the security client that provides access to work services. I checked the device signals, then worked with endpoint specialists to get an approved repair package offered to the device.',
-	sections: [
-		{
-			title: 'What happened',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'A remote employee could not launch the security client required for access to work services.'
-				}
-			]
-		},
-		{
-			title: 'What I checked',
-			blocks: [
-				{
-					type: 'list',
-					items: [
-						'Device identity and how the device was enrolled.',
-						'The one-time code behaviour during sign-in.',
-						'Operating-system and device-management signals recorded on the machine.'
-					]
-				}
-			]
-		},
-		{
-			title: 'Working with specialists',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'I handed the checks I had completed to the endpoint specialists and stayed with the case until an approved repair package was made available in the software portal. Installation and restart were recorded. The final working state was not confirmed in the history available to me.'
-				}
-			]
-		}
-	]
-};
-
-export const environmentComparisonContent: HighlightContent = {
-	title: 'Environment Comparison',
-	titleId: 'environment-comparison-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'environment comparison evidence',
-	highlightDetailText: true,
-	standfirst:
-		'A replacement laptop could not connect to a database. I compared it against the machine that still worked and dropped my first hypothesis when the evidence contradicted it.',
-	sections: [
-		{
-			title: 'What happened',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'A database client on a replacement laptop failed to load the library it needed for a connection. The previous laptop still worked, which gave me a working reference to compare against.'
-				}
-			]
-		},
-		{
-			title: 'What I compared',
-			blocks: [
-				{
-					type: 'list',
-					items: [
-						'Runtime versions installed on both machines.',
-						'Client installation paths and connection configuration.',
-						'Which components the software catalogue offered to each machine.',
-						'Evidence taken from the device that still worked.'
-					]
-				}
-			]
-		},
-		{
-			title: 'A hypothesis revised',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'An early reading pointed at a missing client. Evidence from the working machine contradicted that, so I dropped the assumption and moved to the configuration differences between the two environments.'
-				}
-			]
-		},
-		{
-			title: 'Outcome',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'I documented the comparison and the configuration differences for the specialist owner. The final resolution was not confirmed in the history available to me.'
-				}
-			]
-		}
-	]
-};
-
-export const aiAssistedInvestigationContent: HighlightContent = {
-	title: 'AI-Assisted Investigation',
-	titleId: 'ai-assisted-investigation-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'AI-assisted investigation evidence',
-	highlightDetailText: true,
-	standfirst:
-		'I use Microsoft 365 Copilot to retrieve earlier incidents, research technical detail and prepare incident notes, with prompts that keep confirmed facts separate from hypotheses.',
-	sections: [
-		{
-			title: 'What I use it for',
-			blocks: [
-				{
-					type: 'list',
-					items: [
-						'Retrieving earlier incidents and comparing them with the current symptoms.',
-						'Technical research before a diagnostic decision.',
-						'Preparing incident notes that leave completed work visible to the next reader.'
-					]
-				}
-			]
-		},
-		{
-			title: 'How I structure the prompts',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'I keep confirmed facts, open questions and completed work in separate parts of the prompt, and I ask for one useful next step rather than a list of guesses. That keeps the answer tied to what is actually known about the device and the user.'
-				}
-			]
-		},
-		{
-			title: 'What I have and have not done',
-			blocks: [
-				{
-					type: 'paragraph',
-					text: 'I have explored scheduled audits of earlier conversations, reusable investigation prompts, workflow checks and escalation criteria as design work. They are not deployed automation.'
+					text: 'The first report concerned a connection that failed while an application was setting up an encrypted session. I reproduced the error, checked general network connectivity and reviewed the status of the security client. The usual repair on the laptop made no difference.'
 				},
 				{
 					type: 'paragraph',
-					text: 'I completed eight interactive advanced modules with 39 of 40 knowledge checks correct on the first attempt. That is a completed course, not an official certification.'
+					text: 'Then I compared the reports. Five people in one team had encountered the same error, and other employees were reporting difficulties with different applications. The overlap raised a question that another repair on the first laptop couldn’t answer. Which services did the affected users have in common?'
+				},
+				{
+					type: 'paragraph',
+					text: 'I recommended a wider incident assessment. My handover identified how many people were affected, which failure I could reproduce and what I had already tried. I kept the reports about other applications separate so the receiving team could investigate a possible connection without assuming a common cause.'
+				}
+			]
+		},
+		{
+			title: 'How I use AI to investigate recurring symptoms',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'Across my service desk work at BNZ, I use AI to search earlier incidents and research possible explanations. The useful part of an earlier case is often the check that distinguished one cause from another. Two employees can describe the same symptom even when their devices are failing at different points.'
+				},
+				{
+					type: 'paragraph',
+					text: 'I structure my prompts around what I have confirmed, what I have already tried and what remains uncertain. I then ask for one diagnostic check and what each possible result would tell me. I compare that suggestion with the device logs and the employee’s experience before deciding whether to use it.'
+				}
+			]
+		},
+		{
+			title: 'Leaving a useful record for the next analyst',
+			blocks: [
+				{
+					type: 'paragraph',
+					text: 'I also use AI to draft ServiceNow notes. I review the draft against the investigation, paying particular attention to who observed each symptom and which actions changed the result. That distinction matters when a specialist needs to decide whether to investigate a shared service or return to an individual device.'
 				}
 			]
 		}

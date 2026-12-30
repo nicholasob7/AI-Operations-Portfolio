@@ -5,9 +5,8 @@
 	import type { DestinationAction } from '#lib/components/DestinationActions.svelte';
 
 	const deploymentInvestigationEntrySurface = resolveEntrySurface('deploymentInvestigation');
-	const deploymentInvestigationTitle = "Intune Deployment Investigation | Nicko O'Brien";
-	const deploymentInvestigationDescription =
-		'How I investigated a PowerShell script that reported success while an application still failed.';
+	const deploymentInvestigationTitle = "Enterprise Endpoint Engineering and Application Diagnostics | Nicko O'Brien";
+	const deploymentInvestigationDescription = deploymentInvestigationContent.standfirst;
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });

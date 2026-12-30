@@ -5,9 +5,8 @@
 	import type { DestinationAction } from '#lib/components/DestinationActions.svelte';
 
 	const multiUserDisruptionEntrySurface = resolveEntrySurface('multiUserDisruption');
-	const multiUserDisruptionTitle = "Multi-User Disruption | Nicko O'Brien";
-	const multiUserDisruptionDescription =
-		'How I reproduced a shared application error, recorded the failed local fix and recommended a wider incident assessment.';
+	const multiUserDisruptionTitle = "Incident Investigation and AI-Assisted Technical Analysis | Nicko O'Brien";
+	const multiUserDisruptionDescription = multiUserDisruptionContent.standfirst;
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });

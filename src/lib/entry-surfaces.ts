@@ -68,24 +68,6 @@ export const entrySurfaces = {
 		image: '/images/sun-snow-mountain.jpg',
 		canonicalUrl: '/highlights/multi-user-disruption'
 	},
-	remoteAccessRepair: {
-		path: '/highlights/remote-access-repair',
-		mode: 'portrait',
-		image: '/images/mountain-square.jpg',
-		canonicalUrl: '/highlights/remote-access-repair'
-	},
-	environmentComparison: {
-		path: '/highlights/environment-comparison',
-		mode: 'portrait',
-		image: '/images/sun-snow-mountain.jpg',
-		canonicalUrl: '/highlights/environment-comparison'
-	},
-	aiAssistedInvestigation: {
-		path: '/highlights/ai-assisted-investigation',
-		mode: 'portrait',
-		image: '/images/mountain-square.jpg',
-		canonicalUrl: '/highlights/ai-assisted-investigation'
-	},
 	aiGovernance: {
 		path: '/highlights/ai-governance',
 		mode: 'portrait',
