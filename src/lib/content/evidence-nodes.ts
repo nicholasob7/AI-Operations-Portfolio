@@ -103,7 +103,7 @@ export const evidenceNodes = [
 		id: 'endpoint_remediation',
 		label: 'Endpoint Remediation',
 		summary:
-			'AI-assisted endpoint remediation development, validation, production use, and controlled translation of incident results into broader technical investigation.',
+			'I reproduced an application failure, built a fix and tested which files could be safely regenerated. The script went into production for individual devices.',
 		status: 'complete',
 		practiceAreaIds: [
 			'technical_operations_practice',
@@ -134,7 +134,7 @@ export const evidenceNodes = [
 		id: 'package_redesign',
 		label: 'Package Redesign',
 		summary:
-			'Package redesign and migration stabilization work derived from validated remediation logic and test-device confirmation.',
+			'The fix worked on its own but failed inside the installer. I used that difference to guide the package repair and tested the result on a dedicated device.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'technical_operations_practice',
@@ -193,7 +193,7 @@ export const evidenceNodes = [
 		id: 'website_publication',
 		label: 'Website Publication',
 		summary:
-			'Static publication discipline, machine-readable surface design, and controlled public delivery for the professional profile site itself.',
+			'I built this site to generate three distinct résumés from shared records. I verify the downloads against the approved files after deployment.',
 		status: 'active',
 		practiceAreaIds: ['documentation_delivery_evidence', 'ai_process_improvement_practice'],
 		projectionIds: ['ai_process'],

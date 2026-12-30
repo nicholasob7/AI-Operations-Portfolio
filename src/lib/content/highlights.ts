@@ -5,10 +5,10 @@ export const highlightsIndexRoute = '/highlights';
 export const highlightsPageTitle = 'Evidence Highlights';
 
 export const highlightsPageSummary =
-	'This index gathers the public evidence routes linked from the homepage.';
+	'Examples of incident investigation, deployment testing, AI coordination and software delivery.';
 
 export const homepageHighlightsGatewayCopy =
-	'Selected evidence from support work, technical operations, AI governance, and publication delivery is grouped in one highlights index.';
+	'Explore the deployment investigation, the endpoint and package repairs, and my independent work in AI coordination and website automation.';
 
 export type HighlightsEntry = {
 	evidenceNodeId: EvidenceNodeId;
@@ -21,31 +21,31 @@ export const highlightsEntries: HighlightsEntry[] = [
 	{
 		evidenceNodeId: 'deployment_investigation',
 		href: '/highlights/deployment-investigation',
-		ctaLabel: 'Deployment Investigation',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'deployment-investigation-cta'
 	},
 	{
 		evidenceNodeId: 'endpoint_remediation',
 		href: '/highlights/endpoint-remediation',
-		ctaLabel: 'Endpoint Remediation',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'endpoint-remediation-cta'
 	},
 	{
 		evidenceNodeId: 'package_redesign',
 		href: '/highlights/package-redesign',
-		ctaLabel: 'Package Redesign',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'package-redesign-cta'
 	},
 	{
 		evidenceNodeId: 'ai_governance',
 		href: '/highlights/ai-governance',
-		ctaLabel: 'AI Governance',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'ai-governance-cta'
 	},
 	{
 		evidenceNodeId: 'website_publication',
 		href: '/highlights/website-publication',
-		ctaLabel: 'Website Publication',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'website-publication-cta'
 	}
 ];
