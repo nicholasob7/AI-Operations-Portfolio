@@ -21,10 +21,10 @@ After selecting a projection, inspect `resume_projections`, `practice_areas`, `e
 - [Resume](https://nicko.obrienai.com/resumes): Human-facing resume selector and artifact access route for the active role-specific resumes.
 - HTML resume detail routes are linked from `/resumes` and declared in `/canonical.json` for human inspection.
 - [Deployment Investigation](https://nicko.obrienai.com/highlights/deployment-investigation): Comparing a successful script exit with a failed functional test.
-- [Endpoint Remediation](https://nicko.obrienai.com/highlights/endpoint-remediation): Public evidence route for endpoint remediation and validation work.
-- [Package Redesign](https://nicko.obrienai.com/highlights/package-redesign): Public evidence route for package redesign and deployment-layer correction work.
-- [AI Governance](https://nicko.obrienai.com/highlights/ai-governance): Public evidence route for AI governance, semantic control, and authority separation.
-- [Website Publication](https://nicko.obrienai.com/highlights/website-publication): Public evidence route for static publication, canonical JSON, and machine-readable delivery structure.
+- [Endpoint Remediation](https://nicko.obrienai.com/highlights/endpoint-remediation): A remediation script for a failed application migration that passed approval and ran in production for individual endpoints.
+- [Package Redesign](https://nicko.obrienai.com/highlights/package-redesign): Tracing endpoint failures to a package-level conflict and validating the redesigned installation path on a test device.
+- [AI Governance](https://nicko.obrienai.com/highlights/ai-governance): Separating AI implementation from review, checking technical claims against their source, and verifying generated files before release.
+- [Website Publication](https://nicko.obrienai.com/highlights/website-publication): How this static site publishes its routes, canonical JSON, and machine-readable surfaces.
 
 ## Publication Boundary
 

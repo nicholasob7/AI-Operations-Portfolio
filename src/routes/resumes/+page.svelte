@@ -17,7 +17,7 @@
 	import { canonicalOrigin } from '#lib/site';
 	import { onMount } from 'svelte';
 
-	const resumeTitle = "Nicholas Francis O'Brien | Resume Versions";
+	const resumeTitle = "Resume Versions | Nicko O'Brien";
 	const resumeDescription =
 		"Resume versions for Nicholas Francis O'Brien across IT Support, Technical Operations, and AI / Process Improvement.";
 	const resumeEntrySurface = resolveEntrySurface('resume');

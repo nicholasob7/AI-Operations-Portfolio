@@ -21,7 +21,7 @@
 
 	const homeTitle = `${personProfile.displayName} | ${personProfile.headline}`;
 	const homeSocialTitle = homeTitle;
-	const homeDescription = personProfile.summary[0];
+	const homeDescription = `${personProfile.summary[0]} AI-assisted research, scripting and documentation for endpoint and deployment work.`;
 	const homeSocialDescription = homeDescription;
 const homeEntrySurface = resolveEntrySurface('home');
 	const homeEntryImage = getEntryImage(homeEntrySurface);
