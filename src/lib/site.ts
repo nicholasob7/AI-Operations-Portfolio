@@ -13,6 +13,7 @@ export const sitemapRoutes = [
 	'/canonical.json',
 	'/highlights/ai-governance',
 	'/highlights/website-publication',
+	'/highlights/deployment-investigation',
 	'/highlights/endpoint-remediation',
 	'/highlights/package-redesign',
 	...getHumanVisibleResumeProjections().map((projection) => projection.htmlPath)

@@ -17,7 +17,7 @@
 				<strong>AI / Process Improvement</strong>.
 			</p>
 			<p>
-				Resumes on this website come from one canonical source. Evidence stays consistent; role emphasis changes. Built to save you valuable time.
+				Choose a résumé by role. Each version covers the same employment history and highlights different examples.
 			</p>
 			<a
 				aria-disabled={!navigationReady}

@@ -38,6 +38,12 @@ export const entrySurfaces = {
 		image: '/images/resumes-portrait.jpg',
 		canonicalUrl: '/resumes/ai-process'
 	},
+	deploymentInvestigation: {
+		path: '/highlights/deployment-investigation',
+		mode: 'portrait',
+		image: '/images/spring-snow.jpg',
+		canonicalUrl: '/highlights/deployment-investigation'
+	},
 	endpointRemediation: {
 		path: '/highlights/endpoint-remediation',
 		mode: 'portrait',

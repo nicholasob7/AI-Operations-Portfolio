@@ -37,6 +37,7 @@ export type PersonProfile = {
 	summary: string[];
 	publicLinks: PublicLink[];
 	currentEmployment: EmploymentContext;
+	previousEmployment: EmploymentContext;
 	qualifications: string[];
 	publicationNote?: string;
 };
@@ -50,6 +51,7 @@ export type PracticeAreaId =
 export type EvidenceNodeId =
 	| 'service_desk_foundation'
 	| 'privileged_access_and_operational_scope'
+	| 'deployment_investigation'
 	| 'endpoint_remediation'
 	| 'package_redesign'
 	| 'ai_governance'

@@ -2,6 +2,7 @@ import {
 	qualifications,
 	resumeContactEmail,
 	resumeCurrentEmployment,
+	resumePreviousEmployment,
 	resumeGitHubDisplay,
 	resumeGitHubUrl,
 	resumeLinkedInProfileDisplay,
@@ -57,14 +58,15 @@ export const personProfile = {
 	name: "Nicholas Francis O'Brien",
 	displayName: "Nicko O'Brien",
 	location: resumeLocation,
-	headline: 'IT professional with support, technical operations, and AI/process improvement capability.',
+	headline: 'AI-Forward IT Operations and Process Improvement',
 	summary: [
-		'Enterprise IT support professional with current service desk experience and public evidence across support practice, technical operations, and AI/process improvement work.',
-		'Published site scope is a canonical professional profile with reviewed evidence nodes and role-specific resume projections.',
-		'Public detail remains intentionally bounded to protect sensitive operational substrate while preserving useful delivery evidence.'
+		'Service Desk Engineer at BNZ with enterprise support experience since November 2022.',
+		'At NTT DATA, used AI-assisted research and PowerShell scripting to resolve individual endpoint failures in production.',
+		'Independent projects include coordinating AI agents to implement and review portfolio changes.'
 	],
 	publicLinks: personProfilePublicLinks,
 	currentEmployment: resumeCurrentEmployment,
+	previousEmployment: resumePreviousEmployment,
 	qualifications,
 	publicationNote:
 		'This profile is the approved static publication surface for professional profile data, evidence nodes, projection metadata, and published PDF artifacts.'

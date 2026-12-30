@@ -4,11 +4,11 @@
 
 <section class="card" aria-labelledby="professional-profile-head">
 	<div class="section-flow">
-		<h2 id="professional-profile-head" tabindex="-1">IT Professional Profile</h2>
+		<h2 id="professional-profile-head" tabindex="-1">AI-Forward IT Operations and Process Improvement</h2>
 		<HomeInnerPanel>
 			<p>
-				Support foundation, technical operations delivery evidence, and AI/process improvement capability from one
-				professional profile.
+				I work on the service desk at Bank of New Zealand. At NTT DATA, I used AI-assisted research and PowerShell
+				to build a script that passed validation and went into production to fix individual endpoint failures.
 			</p>
 		</HomeInnerPanel>
 	</div>

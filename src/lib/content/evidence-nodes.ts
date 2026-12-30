@@ -18,10 +18,10 @@ const serviceDeskFoundationPeriod = {
 const privilegedAccessOperationalScopePeriod = {
 	startLabel: '2023',
 	startIsoMonth: null,
-	endLabel: 'Present',
-	endIsoMonth: null,
-	isCurrent: true,
-	display: '2023 – Present'
+	endLabel: 'June 2026',
+	endIsoMonth: '2026-06',
+	isCurrent: false,
+	display: '2023 – June 2026'
 } satisfies DisplayPeriod;
 
 export const evidenceNodes = [
@@ -84,6 +84,22 @@ export const evidenceNodes = [
 		period: privilegedAccessOperationalScopePeriod
 	},
 	{
+		id: 'deployment_investigation',
+		label: 'Intune Deployment Investigation',
+		summary: 'Intune reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
+		status: 'mixed_or_transitional',
+		practiceAreaIds: ['support_practice', 'technical_operations_practice', 'documentation_delivery_evidence'],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/deployment-investigation',
+		keywords: ['Intune', 'PowerShell', 'detection rules', 'functional testing', 'escalation'],
+		publicDetails: [
+			'Checked script execution and detection rules against the reported application behaviour.',
+			'Prepared diagnostic findings for the package owner. The final repair was unconfirmed.'
+		],
+		withheldDetailsNote: 'Internal identifiers, application names and deployment settings are omitted.',
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld'
+	},
+	{
 		id: 'endpoint_remediation',
 		label: 'Endpoint Remediation',
 		summary:
@@ -119,7 +135,7 @@ export const evidenceNodes = [
 		label: 'Package Redesign',
 		summary:
 			'Package redesign and migration stabilization work derived from validated remediation logic and test-device confirmation.',
-		status: 'active',
+		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'technical_operations_practice',
 			'ai_process_improvement_practice',
@@ -145,13 +161,13 @@ export const evidenceNodes = [
 		withheldDetailsNote:
 			'Specific package substrate, deployment mechanics, and deduction-enabling internal detail remain intentionally withheld.',
 		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
-		period: initiativePeriod(resumeInitiativeMetadata.active)
+		period: initiativePeriod(resumeInitiativeMetadata.packageRedesign)
 	},
 	{
 		id: 'ai_governance',
 		label: 'AI Governance',
 		summary:
-			'AI governance thinking, semantic control, authority separation, and structured reasoning for high-consequence systems.',
+			'How I coordinate AI agents, check technical claims and verify generated files before release.',
 		status: 'active',
 		practiceAreaIds: ['ai_process_improvement_practice', 'documentation_delivery_evidence'],
 		projectionIds: ['ai_process'],
@@ -165,9 +181,9 @@ export const evidenceNodes = [
 			'human-in-the-loop'
 		],
 		publicDetails: [
-			'Governance framing separates intent, doctrine, policy, and execution.',
-			'Public material emphasizes semantic precision, traceability, and safe handling of ambiguity.',
-			'Qualification notes keep analytical characterization separate from employment reference claims.'
+			'Independent portfolio work separates AI-assisted implementation from review and checks the generated PDFs against the website build.',
+			'Claims about software deployment distinguish test-device validation from production use.',
+			'Eliora uses version-controlled instructions to define responsibilities and review changes.'
 		],
 		withheldDetailsNote:
 			'Only bounded public governance-direction detail is exposed through the portfolio surface.',

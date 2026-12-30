@@ -92,6 +92,7 @@
 		--btn-text-hover: #ffffff;
 	}
 
+	.deployment-investigation-cta,
 	.endpoint-remediation-cta,
 	.package-redesign-cta,
 	.ai-governance-cta,

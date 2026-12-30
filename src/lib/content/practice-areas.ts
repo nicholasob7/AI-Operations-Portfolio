@@ -19,7 +19,7 @@ export const practiceAreas = [
 		],
 		evidenceNodeIds: [
 			'service_desk_foundation',
-			'privileged_access_and_operational_scope'
+			'deployment_investigation', 'privileged_access_and_operational_scope'
 		],
 		projectionIds: ['it_support', 'technical_operations', 'ai_process']
 	},
@@ -39,7 +39,7 @@ export const practiceAreas = [
 			'endpoint remediation'
 		],
 			evidenceNodeIds: [
-				'privileged_access_and_operational_scope',
+				'deployment_investigation', 'privileged_access_and_operational_scope',
 				'endpoint_remediation',
 				'package_redesign'
 			],
@@ -85,7 +85,7 @@ export const practiceAreas = [
 		],
 			evidenceNodeIds: [
 				'service_desk_foundation',
-				'privileged_access_and_operational_scope',
+				'deployment_investigation', 'privileged_access_and_operational_scope',
 				'endpoint_remediation',
 				'package_redesign',
 				'ai_governance',

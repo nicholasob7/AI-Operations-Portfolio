@@ -19,6 +19,12 @@ export type HighlightsEntry = {
 
 export const highlightsEntries: HighlightsEntry[] = [
 	{
+		evidenceNodeId: 'deployment_investigation',
+		href: '/highlights/deployment-investigation',
+		ctaLabel: 'Intune Investigation',
+		ctaClass: 'deployment-investigation-cta'
+	},
+	{
 		evidenceNodeId: 'endpoint_remediation',
 		href: '/highlights/endpoint-remediation',
 		ctaLabel: 'Endpoint Remediation',

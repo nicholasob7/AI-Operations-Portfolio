@@ -18,12 +18,12 @@
 	import Highlights from '$lib/components/home/Highlights.svelte';
 	import './home.css';
 
-	const homeTitle = "Nicko O'Brien | IT Professional Profile";
-	const homeSocialTitle = "Nicko O'Brien | IT Professional Profile";
+	const homeTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
+	const homeSocialTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
 	const homeDescription =
 		"Professional profile of Nicko O'Brien with role-specific resumes, bounded public evidence, and a canonical profile and projection index.";
 	const homeSocialDescription =
-		'IT professional profile with support foundation, technical operations evidence, and AI/process improvement capability.';
+		'AI-forward enterprise IT operations and process improvement profile, with support foundation, technical operations evidence, and an approved endpoint remediation script used in production.';
 	const homeEntrySurface = resolveEntrySurface('home');
 	const homeEntryImage = getEntryImage(homeEntrySurface);
 	const homeSocialImage = homeEntryImage ? `${canonicalOrigin}${homeEntryImage}` : null;

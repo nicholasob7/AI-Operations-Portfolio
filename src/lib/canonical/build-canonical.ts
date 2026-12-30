@@ -60,6 +60,11 @@ const toJsonProfile = (profile: PersonProfile) => ({
 		location: profile.currentEmployment.location,
 		period: toJsonPeriod(profile.currentEmployment.period)
 	},
+	previous_employment: {
+		role: profile.previousEmployment.role,
+		employer: profile.previousEmployment.employer,
+		period: toJsonPeriod(profile.previousEmployment.period)
+	},
 	qualifications: profile.qualifications,
 	publication_note: profile.publicationNote ?? null
 });
