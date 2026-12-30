@@ -152,13 +152,13 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'deployment_investigation',
-		label: 'Deployment Investigation',
-		summary: 'The deployment reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
+		label: 'Intune Deployment Investigation',
+		summary: 'Intune reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: ['support_practice', 'technical_operations_practice', 'documentation_delivery_evidence'],
 		projectionIds: allActiveProjectionIds,
 		route: '/highlights/deployment-investigation',
-		keywords: ['deployment logs', 'endpoint management', 'detection rules', 'functional testing', 'escalation'],
+		keywords: ['Intune', 'PowerShell', 'detection rules', 'functional testing', 'escalation'],
 		publicDetails: [
 			'Checked script execution and detection rules against the reported application behaviour.',
 			'Prepared diagnostic findings for the package owner. The final repair was unconfirmed.'
@@ -297,7 +297,7 @@ export const evidenceNodes = [
 		route: '/highlights/endpoint-remediation',
 		keywords: [
 			'endpoint remediation',
-			'remediation scripting',
+			'PowerShell',
 			'AI-assisted research',
 			'validation',
 			'production use',
