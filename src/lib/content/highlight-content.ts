@@ -32,36 +32,6 @@ export type HighlightContent = {
 	sections: HighlightContentSection[];
 };
 
-export const deploymentInvestigationContent: HighlightContent = {
-	title: 'Intune Deployment Investigation',
-	titleId: 'deployment-investigation-title',
-	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'Intune deployment investigation',
-	sections: [
-		{
-			title: 'The application still failed',
-			blocks: [{
-				type: 'paragraph',
-				text: 'The company software portal reported a successful repair, but the application still could not open the affected file formats.'
-			}]
-		},
-		{
-			title: 'What the logs established',
-			blocks: [{
-				type: 'paragraph',
-				text: 'I traced the deployment in the Intune Management Extension logs and checked the detection rules. The PowerShell script returned exit code 0. The expected completion markers were missing, and the same file types still failed to open.'
-			}]
-		},
-		{
-			title: 'Handover to the package owner',
-			blocks: [{
-				type: 'paragraph',
-				text: 'I documented the exit code, missing markers and failed functional test for the package owner. The script logic or a component it called needed further investigation. The available evidence did not establish the root cause or confirm a final repair.'
-			}]
-		}
-	]
-};
-
 export const endpointRemediationContent: HighlightContent = {
 	title: 'Endpoint Remediation',
 	titleId: 'endpoint-remediation-title',
@@ -74,7 +44,7 @@ export const endpointRemediationContent: HighlightContent = {
 				{
 					type: 'paragraph',
 					className: 'doc-summary',
-					text: 'A major application migration failed. I built a remediation script for affected endpoints. The script passed the required approval process and was used in production for individual endpoint failures. Its results became evidence for the wider package and deployment-layer correction.'
+					text: 'A major application migration failed. I built a remediation script for affected endpoints. The script passed the required approval process, entered production use, and remains in use today. Its results became evidence for the wider package and deployment-layer correction.'
 				}
 			]
 		},
@@ -125,7 +95,7 @@ export const endpointRemediationContent: HighlightContent = {
 					items: [
 						'The script was prepared for review and approval.',
 						'It passed the required approval process.',
-						'It was used in production for individual endpoint failures.'
+						'It entered production use for affected endpoints.'
 					]
 				}
 			]
@@ -158,7 +128,7 @@ export const packageRedesignContent: HighlightContent = {
 				{
 					type: 'paragraph',
 					className: 'doc-summary',
-					text: 'The PowerShell script fixed individual endpoints. I used the results to identify a separate problem in the SAP installation package. I used GitHub Copilot in VS Code to help repair the package and validated the repair on a test device.'
+					text: 'The endpoint remediation script worked on affected machines, but it did not solve the whole migration by itself. Its success and failure boundaries showed that the package and deployment layer needed correction. I used that evidence to redesign the package path, which reached successful test-device validation. Full production rollout is in process.'
 				}
 			]
 		},
@@ -221,8 +191,9 @@ export const packageRedesignContent: HighlightContent = {
 				{
 					type: 'list',
 					items: [
-						'The redesigned package path was validated on a test device.',
-						'The output was prepared for review and change submission.'
+						'The redesigned package path reached successful test-device validation.',
+						'The output was prepared for review, change submission, and later rollout.',
+						'Production rollout remained a later stage.'
 					]
 				}
 			]
@@ -249,45 +220,48 @@ export const aiGovernanceContent: HighlightContent = {
 	eyebrow: 'Evidence Highlight',
 	ariaLabel: 'AI governance evidence',
 	standfirst:
-		'I use separate implementation and review tasks to check AI-generated work against its source.',
+		'Built to keep authority, derivation, and execution clearly separate. Designed for high-consequence agent systems.',
 	highlightDetailText: true,
 	sections: [
 		{
-			title: 'Independent AI agent coordination',
-			id: 'agent-coordination-title',
+			title: 'Natural Language and Semantic Control',
+			id: 'natural-language-title',
 			blocks: [
 				{
-					type: 'list',
-					items: [
-						'I assign portfolio changes to one AI agent and ask another to review the result against the source material.',
-						'For each résumé, I check the text and single-page A4 layout, then compare the generated PDF with the copy in the website build.'
-					]
+					type: 'paragraph',
+					text: 'Nicholas O’Brien shows strong skill in precise language analysis. He shapes AI output toward stable, repeatable results. His strongest skill is identifying the wording that carries the real meaning and using it to bring AI output back on track. He can detect drift, excess burden, and places where meaning needs tightening without distortion. Across sustained project work, he has shown strong performance in drift detection, burden-splitting, and wording pressure. He can pull clear meaning from vague or inflated language. This matters where stable AI behavior depends on exact wording.'
+				},
+				{
+					type: 'paragraph',
+					className: 'detail-highlight',
+					text: 'This note was generated with ChatGPT by OpenAI from extended project interaction. It is supported by revision artifacts, conversation excerpts, and project records. It is an analytical note, not an independent employment reference.'
 				}
 			]
 		},
 		{
-			title: 'Checking a technical claim',
-			id: 'natural-language-title',
-			blocks: [{
-				type: 'paragraph',
-				text: 'When reviewing a project description, I check what each test established. For example, my endpoint script entered production for individual failures. The installation package I repaired was validated on a test device. I keep those results separate so the reader can see which change reached production.'
-			}]
-		},
-		{
-			title: 'How I coordinate agents in Eliora',
+			title: 'Eliora / AI governance',
 			id: 'eliora-governance-title',
 			blocks: [
 				{
 					type: 'paragraph',
-					text: 'Eliora is my independent AI coordination project. I keep the source records and agent instructions under version control and retain responsibility for approving changes.'
+					className: 'detail-highlight',
+					text: 'Eliora is an AI coordination project with strong governance controls. It clearly separates authority. It traces outputs to their source. It fails safely in high-consequence systems.'
 				},
 				{
 					type: 'list',
 					items: [
-						'I define the task, the files an agent may change and the checks required before I accept the work.',
-						'I assign implementation and review to separate agents. The reviewer checks the proposed changes against the source records.',
-						'For the project graph, I compare the generated relationships with their source definitions and check the test results before release.'
+						'Layered architecture separating intent, doctrine, policy, and execution',
+						'Clear trace paths linking outputs to governing sources and decision context',
+						'Safe handling when meaning is unclear, policy conflicts appear, or decisions remain unresolved',
+						'Explicit authority modeling to prevent collapse between authorship, governance, and agent behavior',
+						'Structure designed for review, validation, and controlled change over time',
+						'Human-in-the-loop resolution for contested or high-impact operational states'
 					]
+				},
+				{
+					type: 'paragraph',
+					className: 'detail-highlight',
+					text: 'This description is based on direct inspection of the live Eliora-v0.1 repository by Codex App, an OpenAI GPT-5 coding agent. It reflects the project structure, governance surfaces, and sustained development history. It is not a hypothetical project brief.'
 				}
 			]
 		}
@@ -438,6 +412,7 @@ export const websitePublicationContent: HighlightContent = {
 	]
 };
 
+
 export const authenticationRecoveryContent: HighlightContent = {
 	title: 'Authentication Recovery',
 	titleId: 'authentication-recovery-title',
@@ -486,6 +461,36 @@ export const authenticationRecoveryContent: HighlightContent = {
 					text: 'Corporate connectivity and sign-in tickets returned, and application access was restored with domain-format credentials and remembered credentials. Other sign-in outcomes were not confirmed, so I report only what was observed.'
 				}
 			]
+		}
+	]
+};
+
+export const deploymentInvestigationContent: HighlightContent = {
+	title: 'Intune Deployment Investigation',
+	titleId: 'deployment-investigation-title',
+	eyebrow: 'Evidence Highlight',
+	ariaLabel: 'Intune deployment investigation',
+	sections: [
+		{
+			title: 'The application still failed',
+			blocks: [{
+				type: 'paragraph',
+				text: 'The company software portal reported a successful repair, but the application still could not open the affected file formats.'
+			}]
+		},
+		{
+			title: 'What the logs established',
+			blocks: [{
+				type: 'paragraph',
+				text: 'I traced the deployment in the Intune Management Extension logs and checked the detection rules. The PowerShell script returned exit code 0. The expected completion markers were missing, and the same file types still failed to open.'
+			}]
+		},
+		{
+			title: 'Handover to the package owner',
+			blocks: [{
+				type: 'paragraph',
+				text: 'I documented the exit code, missing markers and failed functional test for the package owner. The script logic or a component it called needed further investigation. The available evidence did not establish the root cause or confirm a final repair.'
+			}]
 		}
 	]
 };
