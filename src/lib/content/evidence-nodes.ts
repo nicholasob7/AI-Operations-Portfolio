@@ -121,9 +121,9 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'authentication_recovery',
-		label: 'Authentication Recovery',
+		label: 'Identity, Authentication and Secure Enterprise Access',
 		summary:
-			'An enterprise application refused access after a password change. I traced the sign-in path, protected a working credential and restored access without a lockout.',
+			'One employee could unlock Windows after a password change but couldn’t sign in to a work application. Another couldn’t start the software needed to connect remotely. Finding where each person lost access determined what I did next.',
 		status: 'complete',
 		practiceAreaIds: [
 			'support_practice',
@@ -141,9 +141,8 @@ export const evidenceNodes = [
 			'lockout risk'
 		],
 		publicDetails: [
-			'Traced sign-in restrictions, cached sign-in tickets and the credential prompt from the application access gateway.',
-			'Preserved a working PIN instead of testing it and risking a lockout.',
-			'Restored access with domain-format credentials and remembered credentials.'
+			'The working PIN gave the user access to the device. The application also needed the network to recognise the user’s account. I checked domain connectivity, the Kerberos tickets Windows uses to confirm identity and the account format the application expected.',
+			'I kept the working PIN in place to avoid locking the user out. Once network connectivity and Kerberos tickets returned, I used the domain and username together at the application prompt. The user regained access.'
 		],
 		withheldDetailsNote:
 			'Application names, corporate network detail and account-level identifiers are omitted.',
@@ -152,25 +151,26 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'deployment_investigation',
-		label: 'Intune Deployment Investigation',
-		summary: 'Intune reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
+		label: 'Enterprise Endpoint Engineering and Application Diagnostics',
+		summary:
+			'Company Portal reported a successful repair, yet an employee still couldn’t open HEIF photos. On another laptop, a database connection failed after a device replacement. In both investigations I needed a reliable way to tell what was working.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: ['support_practice', 'technical_operations_practice', 'documentation_delivery_evidence'],
 		projectionIds: allActiveProjectionIds,
 		route: '/highlights/deployment-investigation',
 		keywords: ['Intune', 'PowerShell', 'detection rules', 'functional testing', 'escalation'],
 		publicDetails: [
-			'Checked script execution and detection rules against the reported application behaviour.',
-			'Prepared diagnostic findings for the package owner. The final repair was unconfirmed.'
+			'I checked the Intune deployment logs and detection rules. PowerShell returned exit code 0, which meant the script reported success. The logs lacked the markers I expected to see when the repair finished.',
+			'The practical test was whether the application could open the same file types. It still failed. I documented the exit code, the missing markers and the failed test for the package owner to investigate.'
 		],
-		withheldDetailsNote: 'Internal identifiers, application names and deployment settings are omitted.',
+		withheldDetailsNote: 'Internal identifiers and deployment settings are omitted.',
 		disclosure: 'bounded_public_with_sensitive_substrate_withheld'
 	},
 	{
 		id: 'multi_user_disruption',
-		label: 'Multi-User Disruption',
+		label: 'Incident Investigation and AI-Assisted Technical Analysis',
 		summary:
-			'Five of six people on one team reported the same application error. I reproduced it, ruled out the local fix and recommended a wider incident assessment.',
+			'Five of the six people on one team reported the same secure connection error. I had reproduced it on a single laptop. The decision was whether to keep troubleshooting individual devices or escalate a potential service disruption.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'support_practice',
@@ -187,9 +187,8 @@ export const evidenceNodes = [
 			'escalation'
 		],
 		publicDetails: [
-			'Reproduced the error and compared reports across several users on the same team.',
-			'Completed the usual local remediation steps and recorded that they changed nothing.',
-			'Recommended wider incident assessment and escalation. The common root cause was not confirmed.'
+			'I reproduced the error, checked network connectivity and inspected the security software. The usual local repair made no difference.',
+			'Other users were reporting problems with different applications at the same time. I documented the overlap, the number of people affected and the checks already completed. That gave the next team a reason to investigate shared services before repeating the repair on each laptop.'
 		],
 		withheldDetailsNote:
 			'Team, application and service names, and the wider complaint detail, are omitted.',
@@ -198,9 +197,9 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'remote_access_repair',
-		label: 'Remote Access Repair',
+		label: 'Remote Access and Endpoint Diagnostics',
 		summary:
-			'A remote user could not start the security client that provides access to work services. I checked the device signals, then worked with endpoint specialists to get an approved repair package offered to the device.',
+			'A remote employee could not start the security software needed to connect to work services. I worked with endpoint specialists to arrange a repair for that device.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'support_practice',
@@ -208,7 +207,7 @@ export const evidenceNodes = [
 			'documentation_delivery_evidence'
 		],
 		projectionIds: allActiveProjectionIds,
-		route: '/highlights/remote-access-repair',
+		route: '/highlights/authentication-recovery',
 		keywords: [
 			'remote access',
 			'device identity',
@@ -217,9 +216,8 @@ export const evidenceNodes = [
 			'specialist collaboration'
 		],
 		publicDetails: [
-			'Checked device identity, one-time code behaviour and device-management signals.',
-			'Worked with endpoint specialists to have an approved repair package made available in the software portal.',
-			'Installation and restart were recorded. The final working state was not established.'
+			'I checked how the laptop was registered and managed, reviewed its Windows status and examined what happened when the employee used a one-time sign-in code.',
+			'I passed the device and sign-in findings to the endpoint team. We arranged for an approved repair package to appear in the employee’s software portal. The employee’s device recorded the installation and restart.'
 		],
 		withheldDetailsNote: 'Client names, device identifiers and specialist team detail are omitted.',
 		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
@@ -227,9 +225,9 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'environment_comparison',
-		label: 'Environment Comparison',
+		label: 'Application Dependencies and Configuration Analysis',
 		summary:
-			'A replacement laptop could not connect to a database. I compared it against the machine that still worked and dropped my first hypothesis when the evidence contradicted it.',
+			'A database connection worked on an employee’s old laptop but failed on its replacement. I used the working laptop to test my first explanation.',
 		status: 'mixed_or_transitional',
 		practiceAreaIds: [
 			'support_practice',
@@ -237,7 +235,7 @@ export const evidenceNodes = [
 			'documentation_delivery_evidence'
 		],
 		projectionIds: allActiveProjectionIds,
-		route: '/highlights/environment-comparison',
+		route: '/highlights/deployment-investigation',
 		keywords: [
 			'application dependencies',
 			'configuration comparison',
@@ -246,9 +244,8 @@ export const evidenceNodes = [
 			'evidence-based diagnosis'
 		],
 		publicDetails: [
-			'Compared runtime versions, client installation, connection configuration and catalogue availability across two machines.',
-			'Revised an early missing-client hypothesis when evidence from the working machine contradicted it.',
-			'Documented the comparison for the specialist owner. The final resolution was not confirmed.'
+			'The application could not load a library it needed to connect. I initially suspected a missing database client. The working laptop’s setup contradicted that explanation, so I shifted the investigation to how each machine found and loaded the software.',
+			'I compared runtime versions, installation paths, connection settings and the software available to each device. I documented the differences for the application specialist, using the working laptop as a reference.'
 		],
 		withheldDetailsNote:
 			'Application and database names, host details and configuration values are omitted.',
@@ -257,13 +254,13 @@ export const evidenceNodes = [
 	},
 	{
 		id: 'ai_assisted_investigation',
-		label: 'AI-Assisted Investigation',
+		label: 'AI-Assisted Technical Investigation',
 		summary:
-			'I use Microsoft 365 Copilot for earlier-incident searches, technical research and incident notes, with prompts that keep confirmed facts separate from hypotheses.',
+			'I use AI to compare past incidents, test possible explanations and choose the next diagnostic check. I verify suggestions against the device and the user’s experience.',
 		status: 'active',
 		practiceAreaIds: ['support_practice', 'ai_process_improvement_practice', 'documentation_delivery_evidence'],
 		projectionIds: allActiveProjectionIds,
-		route: '/highlights/ai-assisted-investigation',
+		route: '/highlights/multi-user-disruption',
 		keywords: [
 			'microsoft 365 copilot',
 			'structured prompting',
@@ -273,9 +270,8 @@ export const evidenceNodes = [
 			'incident documentation'
 		],
 		publicDetails: [
-			'Retrieving earlier incidents, researching technical detail and preparing incident notes with the enterprise AI assistant.',
-			'Prompts that separate confirmed facts, open questions and completed work, and ask for one useful next step.',
-			'Completed eight interactive advanced modules, with 39 of 40 knowledge checks correct on the first attempt. Not an official certification.'
+			'I start with the reported symptoms and compare them with earlier incidents. I separate confirmed facts, open questions and completed checks in the prompt, then ask for one test that could distinguish between the remaining explanations.',
+			'I check the suggested step against the logs and the actions already taken. I use AI to draft incident notes, then review them so the next analyst can see what was tested, what changed and which questions remain open.'
 		],
 		withheldDetailsNote:
 			'Conversation links, tenant detail and internal prompt wording are kept out of public copy.',

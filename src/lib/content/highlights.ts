@@ -45,7 +45,7 @@ export const highlightsEntries: HighlightsEntry[] = [
 	{
 		evidenceNodeId: 'deployment_investigation',
 		href: '/highlights/deployment-investigation',
-		ctaLabel: 'Intune Investigation',
+		ctaLabel: 'Open highlight',
 		ctaClass: 'deployment-investigation-cta'
 	},
 	{
@@ -57,24 +57,6 @@ export const highlightsEntries: HighlightsEntry[] = [
 	{
 		evidenceNodeId: 'multi_user_disruption',
 		href: '/highlights/multi-user-disruption',
-		ctaLabel: 'Open highlight',
-		ctaClass: 'ai-governance-cta'
-	},
-	{
-		evidenceNodeId: 'remote_access_repair',
-		href: '/highlights/remote-access-repair',
-		ctaLabel: 'Open highlight',
-		ctaClass: 'ai-governance-cta'
-	},
-	{
-		evidenceNodeId: 'environment_comparison',
-		href: '/highlights/environment-comparison',
-		ctaLabel: 'Open highlight',
-		ctaClass: 'ai-governance-cta'
-	},
-	{
-		evidenceNodeId: 'ai_assisted_investigation',
-		href: '/highlights/ai-assisted-investigation',
 		ctaLabel: 'Open highlight',
 		ctaClass: 'ai-governance-cta'
 	}

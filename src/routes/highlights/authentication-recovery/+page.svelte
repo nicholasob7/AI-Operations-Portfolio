@@ -5,9 +5,8 @@
 	import type { DestinationAction } from '#lib/components/DestinationActions.svelte';
 
 	const authenticationRecoveryEntrySurface = resolveEntrySurface('authenticationRecovery');
-	const authenticationRecoveryTitle = "Authentication Recovery | Nicko O'Brien";
-	const authenticationRecoveryDescription =
-		'How I traced a failed sign-in path after a password change, protected a working credential and restored access without a lockout.';
+	const authenticationRecoveryTitle = "Identity, Authentication and Secure Enterprise Access | Nicko O'Brien";
+	const authenticationRecoveryDescription = authenticationRecoveryContent.standfirst;
 
 	const scrollToTop = () => {
 		window.scrollTo({ top: 0, behavior: 'auto' });
