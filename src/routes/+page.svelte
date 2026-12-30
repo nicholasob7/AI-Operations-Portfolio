@@ -8,6 +8,7 @@
 		resolveEntrySurface
 	} from '#lib/entry-surfaces';
 	import { canonicalOrigin } from '#lib/site';
+	import { personProfile } from '#lib/content/person-profile';
 	import PortraitIntro, { type PortraitIntroState } from '#lib/components/PortraitIntro.svelte';
 	import { requestPortraitIntroReplay } from '#lib/portrait-intro';
 	import { onMount, tick } from 'svelte';
@@ -18,11 +19,10 @@
 	import Highlights from '#lib/components/home/Highlights.svelte';
 	import './home.css';
 
-	const homeTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
-	const homeSocialTitle = "Nicko O'Brien | AI-Forward IT Operations and Process Improvement";
-	const homeDescription =
-"Nicko O’Brien, Service Desk Engineer at BNZ. Explore my work in enterprise support, PowerShell automation, deployment testing and AI-assisted investigation.";
-const homeSocialDescription = homeDescription;
+	const homeTitle = `${personProfile.displayName} | ${personProfile.headline}`;
+	const homeSocialTitle = homeTitle;
+	const homeDescription = personProfile.summary[0];
+	const homeSocialDescription = homeDescription;
 const homeEntrySurface = resolveEntrySurface('home');
 	const homeEntryImage = getEntryImage(homeEntrySurface);
 	const homeSocialImage = homeEntryImage ? `${canonicalOrigin}${homeEntryImage}` : null;
