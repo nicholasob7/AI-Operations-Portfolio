@@ -20,7 +20,12 @@ After selecting a projection, inspect `resume_projections`, `practice_areas`, `e
 - [Highlights](https://nicko.obrienai.com/highlights): Human-facing evidence highlights index linking to canonical highlight routes.
 - [Resume](https://nicko.obrienai.com/resumes): Human-facing resume selector and artifact access route for the active role-specific resumes.
 - HTML resume detail routes are linked from `/resumes` and declared in `/canonical.json` for human inspection.
+- [Authentication Recovery](https://nicko.obrienai.com/highlights/authentication-recovery): Tracing a failed enterprise application sign-in after a password change, protecting a working credential and restoring access without a lockout.
 - [Deployment Investigation](https://nicko.obrienai.com/highlights/deployment-investigation): Comparing a successful script exit with a failed functional test.
+- [Multi-User Disruption](https://nicko.obrienai.com/highlights/multi-user-disruption): Reproducing the same application error across five of six team members and recommending a wider incident assessment.
+- [Remote Access Repair](https://nicko.obrienai.com/highlights/remote-access-repair): Checking device and sign-in signals, then working with endpoint specialists to get an approved repair package offered to a device.
+- [Environment Comparison](https://nicko.obrienai.com/highlights/environment-comparison): Comparing a failed replacement laptop with the working device and revising the first hypothesis when the evidence contradicted it.
+- [AI-Assisted Investigation](https://nicko.obrienai.com/highlights/ai-assisted-investigation): Using Microsoft 365 Copilot for earlier-incident searches, technical research and incident notes, with confirmed facts kept separate from hypotheses.
 - [Endpoint Remediation](https://nicko.obrienai.com/highlights/endpoint-remediation): A remediation script for a failed application migration that passed approval and ran in production for individual endpoints.
 - [Package Redesign](https://nicko.obrienai.com/highlights/package-redesign): Tracing endpoint failures to a package-level conflict and validating the redesigned installation path on a test device.
 - [AI Governance](https://nicko.obrienai.com/highlights/ai-governance): Separating AI implementation from review, checking technical claims against their source, and verifying generated files before release.

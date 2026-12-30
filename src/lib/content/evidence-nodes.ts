@@ -24,6 +24,42 @@ const privilegedAccessOperationalScopePeriod = {
 	display: '2023 – June 2026'
 } satisfies DisplayPeriod;
 
+const october2026Period = {
+	startLabel: 'October 2026',
+	startIsoMonth: '2026-10',
+	endLabel: 'October 2026',
+	endIsoMonth: '2026-10',
+	isCurrent: false,
+	display: 'October 2026'
+} satisfies DisplayPeriod;
+
+const november2026Period = {
+	startLabel: 'November 2026',
+	startIsoMonth: '2026-11',
+	endLabel: 'November 2026',
+	endIsoMonth: '2026-11',
+	isCurrent: false,
+	display: 'November 2026'
+} satisfies DisplayPeriod;
+
+const december2026Period = {
+	startLabel: 'December 2026',
+	startIsoMonth: '2026-12',
+	endLabel: 'December 2026',
+	endIsoMonth: '2026-12',
+	isCurrent: false,
+	display: 'December 2026'
+} satisfies DisplayPeriod;
+
+const aiAssistedPracticePeriod = {
+	startLabel: 'November 2026',
+	startIsoMonth: '2026-11',
+	endLabel: 'Present',
+	endIsoMonth: null,
+	isCurrent: true,
+	display: 'November 2026 – Present'
+} satisfies DisplayPeriod;
+
 export const evidenceNodes = [
 	{
 		id: 'service_desk_foundation',
@@ -84,20 +120,179 @@ export const evidenceNodes = [
 		period: privilegedAccessOperationalScopePeriod
 	},
 	{
+		id: 'authentication_recovery',
+		label: 'Authentication Recovery',
+		summary:
+			'An enterprise application refused access after a password change. I traced the sign-in path, protected a working credential and restored access without a lockout.',
+		status: 'complete',
+		practiceAreaIds: [
+			'support_practice',
+			'technical_operations_practice',
+			'documentation_delivery_evidence'
+		],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/authentication-recovery',
+		keywords: [
+			'authentication',
+			'single sign-on',
+			'cached sign-in tickets',
+			'access gateway',
+			'credential prompt',
+			'lockout risk'
+		],
+		publicDetails: [
+			'Traced sign-in restrictions, cached sign-in tickets and the credential prompt from the application access gateway.',
+			'Preserved a working PIN instead of testing it and risking a lockout.',
+			'Restored access with domain-format credentials and remembered credentials.'
+		],
+		withheldDetailsNote:
+			'Application names, corporate network detail and account-level identifiers are omitted.',
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
+		period: december2026Period
+	},
+	{
 		id: 'deployment_investigation',
 		label: 'Deployment Investigation',
-		summary: 'The deployment reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
+		summary:
+			'The deployment reported success, but the application still failed. I compared the deployment logs with a functional test and documented the discrepancy for the package owner.',
 		status: 'mixed_or_transitional',
-		practiceAreaIds: ['support_practice', 'technical_operations_practice', 'documentation_delivery_evidence'],
+		practiceAreaIds: [
+			'support_practice',
+			'technical_operations_practice',
+			'documentation_delivery_evidence'
+		],
 		projectionIds: allActiveProjectionIds,
 		route: '/highlights/deployment-investigation',
-		keywords: ['deployment logs', 'endpoint management', 'detection rules', 'functional testing', 'escalation'],
+		keywords: [
+			'deployment logs',
+			'endpoint management',
+			'detection rules',
+			'functional testing',
+			'escalation'
+		],
 		publicDetails: [
 			'Checked script execution and detection rules against the reported application behaviour.',
 			'Prepared diagnostic findings for the package owner. The final repair was unconfirmed.'
 		],
 		withheldDetailsNote: 'Internal identifiers, application names and deployment settings are omitted.',
-		disclosure: 'bounded_public_with_sensitive_substrate_withheld'
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
+		period: november2026Period
+	},
+	{
+		id: 'multi_user_disruption',
+		label: 'Multi-User Disruption',
+		summary:
+			'Five of six people on one team reported the same application error. I reproduced it, ruled out the local fix and recommended a wider incident assessment.',
+		status: 'mixed_or_transitional',
+		practiceAreaIds: [
+			'support_practice',
+			'technical_operations_practice',
+			'documentation_delivery_evidence'
+		],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/multi-user-disruption',
+		keywords: [
+			'incident correlation',
+			'impact assessment',
+			'secure connection error',
+			'local remediation',
+			'escalation'
+		],
+		publicDetails: [
+			'Reproduced the error and compared reports across several users on the same team.',
+			'Completed the usual local remediation steps and recorded that they changed nothing.',
+			'Recommended wider incident assessment and escalation. The common root cause was not confirmed.'
+		],
+		withheldDetailsNote:
+			'Team, application and service names, and the wider complaint detail, are omitted.',
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
+		period: december2026Period
+	},
+	{
+		id: 'remote_access_repair',
+		label: 'Remote Access Repair',
+		summary:
+			'A remote user could not start the security client that provides access to work services. I checked the device signals, then worked with endpoint specialists to get an approved repair package offered to the device.',
+		status: 'mixed_or_transitional',
+		practiceAreaIds: [
+			'support_practice',
+			'technical_operations_practice',
+			'documentation_delivery_evidence'
+		],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/remote-access-repair',
+		keywords: [
+			'remote access',
+			'device identity',
+			'one-time code',
+			'device management signals',
+			'specialist collaboration'
+		],
+		publicDetails: [
+			'Checked device identity, one-time code behaviour and device-management signals.',
+			'Worked with endpoint specialists to have an approved repair package made available in the software portal.',
+			'Installation and restart were recorded. The final working state was not established.'
+		],
+		withheldDetailsNote: 'Client names, device identifiers and specialist team detail are omitted.',
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
+		period: december2026Period
+	},
+	{
+		id: 'environment_comparison',
+		label: 'Environment Comparison',
+		summary:
+			'A replacement laptop could not connect to a database. I compared it against the machine that still worked and dropped my first hypothesis when the evidence contradicted it.',
+		status: 'mixed_or_transitional',
+		practiceAreaIds: [
+			'support_practice',
+			'technical_operations_practice',
+			'documentation_delivery_evidence'
+		],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/environment-comparison',
+		keywords: [
+			'application dependencies',
+			'configuration comparison',
+			'replacement device',
+			'hypothesis revision',
+			'evidence-based diagnosis'
+		],
+		publicDetails: [
+			'Compared runtime versions, client installation, connection configuration and catalogue availability across two machines.',
+			'Revised an early missing-client hypothesis when evidence from the working machine contradicted it.',
+			'Documented the comparison for the specialist owner. The final resolution was not confirmed.'
+		],
+		withheldDetailsNote:
+			'Application and database names, host details and configuration values are omitted.',
+		disclosure: 'bounded_public_with_sensitive_substrate_withheld',
+		period: october2026Period
+	},
+	{
+		id: 'ai_assisted_investigation',
+		label: 'AI-Assisted Investigation',
+		summary:
+			'I use Microsoft 365 Copilot for earlier-incident searches, technical research and incident notes, with prompts that keep confirmed facts separate from hypotheses.',
+		status: 'active',
+		practiceAreaIds: ['support_practice', 'ai_process_improvement_practice', 'documentation_delivery_evidence'],
+		projectionIds: allActiveProjectionIds,
+		route: '/highlights/ai-assisted-investigation',
+		keywords: [
+			'microsoft 365 copilot',
+			'structured prompting',
+			'incident research',
+			'knowledge retrieval',
+			'evidence validation',
+			'incident documentation'
+		],
+		publicDetails: [
+			'Retrieving earlier incidents, researching technical detail and preparing incident notes with the enterprise AI assistant.',
+			'Prompts that separate confirmed facts, open questions and completed work, and ask for one useful next step.',
+			'Completed eight interactive advanced modules, with 39 of 40 knowledge checks correct on the first attempt. Not an official certification.'
+		],
+		withheldDetailsNote:
+			'Conversation links, tenant detail and internal prompt wording are kept out of public copy.',
+		disclosure: 'bounded_public',
+		period: aiAssistedPracticePeriod
 	},
 	{
 		id: 'endpoint_remediation',
@@ -150,12 +345,12 @@ export const evidenceNodes = [
 			'change tracking',
 			'test-device validation',
 			'controlled deployment',
-			'agent-readable evidence directory'
+			'evidence folder'
 		],
 		publicDetails: [
 			'Validated remediation logic translated into package-level controls.',
 			'Test-device package redesign reached successful validation.',
-			'Structured as an agent-readable evidence directory so another reviewer could inspect the package path, rationale, supporting evidence, deployment implications, and change-review information.',
+			'Written up as an evidence folder holding the design, the reasons for each choice, the supporting evidence and the deployment implications.',
 			'Prepared review, change, and audit-ready framing for later rollout stages.'
 		],
 		withheldDetailsNote:

@@ -11,11 +11,16 @@ export const sitemapRoutes = [
 	'/highlights',
 	'/resumes',
 	'/canonical.json',
-	'/highlights/ai-governance',
-	'/highlights/website-publication',
+	'/highlights/authentication-recovery',
 	'/highlights/deployment-investigation',
+	'/highlights/multi-user-disruption',
+	'/highlights/remote-access-repair',
+	'/highlights/environment-comparison',
+	'/highlights/ai-assisted-investigation',
 	'/highlights/endpoint-remediation',
 	'/highlights/package-redesign',
+	'/highlights/ai-governance',
+	'/highlights/website-publication',
 	...getHumanVisibleResumeProjections().map((projection) => projection.htmlPath)
 ] as const;
 
