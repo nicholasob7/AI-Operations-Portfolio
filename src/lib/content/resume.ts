@@ -449,10 +449,10 @@ export const itSupportRelevantExperience: ItSupportCompactExperienceBlock[] = [
 		titleWithPeriod: `${resumeCurrentEmploymentRoleLine} | ${resumeCurrentEmployment.period.display}`,
 		items: [
 			'Manage incidents and requests across Windows, Microsoft 365, identity and access in a heightened-security environment.',
-'Restored application access by checking domain connectivity, authentication tickets and the sign-in credentials in use.',
-'Compared reports from several users and recommended escalation when the symptoms suggested a wider disruption.',
+'Troubleshoot application access across domain connectivity, authentication and sign-in credentials.',
+'Compare reports from several users and escalate when symptoms indicate a wider disruption.',
 'Keep users informed of specialist ownership and document completed checks so the next team can continue the investigation.',
-'Traced an application deployment through endpoint management detection rules and execution logs, then recorded the missing completion markers for the package owner.'
+'Diagnose application deployment failures through management agent logs, detection rules, scripting and functional testing, and document findings for package owners.'
 ]
 },
 {
@@ -503,7 +503,7 @@ export const technicalOperationsCoreSkillLines = [
 
 export const technicalOperationsSupportingFoundation = [
 	'Supported a 5,000+ user environment across shared enterprise services.',
-	'Used AI-assisted coding tools to repair an enterprise application installation package and validated the package on a test device.'
+	'Use AI-assisted coding tools to diagnose and repair application installation packages, then validate repairs on test devices.'
 ];
 
 export const technicalOperationsCompactQualifications = resumeQualifications;
@@ -524,7 +524,7 @@ export const aiProcessSelfDirectedWork = [
 
 export const aiProcessWorkflowImprovement = [
 	'Linked related incidents and used bulk updates to track recurring issues across tickets.',
-	'Combined AI-assisted research with controlled testing to develop a remediation script for individual endpoints. The script passed the required approval process and entered production.',
+	'Apply AI-assisted research and controlled testing to develop remediation scripts, take them through approval and put them into production.',
 	'Turned the tested procedure into guidance that my manager endorsed for other support teams.'
 ];
 
