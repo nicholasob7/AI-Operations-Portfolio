@@ -33,10 +33,10 @@ export type HighlightContent = {
 };
 
 export const deploymentInvestigationContent: HighlightContent = {
-	title: 'Intune Deployment Investigation',
+	title: 'Deployment Investigation',
 	titleId: 'deployment-investigation-title',
 	eyebrow: 'Evidence Highlight',
-	ariaLabel: 'Intune deployment investigation',
+	ariaLabel: 'deployment investigation evidence',
 	sections: [
 		{
 			title: 'The application still failed',
@@ -49,14 +49,14 @@ export const deploymentInvestigationContent: HighlightContent = {
 			title: 'What the logs established',
 			blocks: [{
 				type: 'paragraph',
-				text: 'I traced the deployment in the Intune Management Extension logs and checked the detection rules. The PowerShell script returned exit code 0. The expected completion markers were missing, and the same file types still failed to open.'
+				text: 'A reported success is a claim to test, not an answer. I followed the deployment through the management agent logs and checked the detection rules against the reported outcome. The deployment script returned exit code 0, but the expected completion markers were missing and the same file types still failed to open.'
 			}]
 		},
 		{
 			title: 'Handover to the package owner',
 			blocks: [{
 				type: 'paragraph',
-				text: 'I documented the exit code, missing markers and failed functional test for the package owner. The script logic or a component it called needed further investigation. The available evidence did not establish the root cause or confirm a final repair.'
+				text: 'I documented the exit code, missing markers and failed functional test for the package owner. The script logic or a component it called needed further investigation. The available evidence did not establish the root cause or confirm a final repair, so I reported what it did and did not prove.'
 			}]
 		}
 	]
@@ -97,7 +97,7 @@ export const endpointRemediationContent: HighlightContent = {
 				{
 					type: 'list',
 					items: [
-						'AI support, PowerShell, VS Code, and GitHub Copilot were used to work through the script logic.',
+						'AI assistants, scripting and a code editor were used to work through the script logic, with each suggested change tested against observed behaviour before it stayed.',
 						'Local application behavior was tested through uninstall, reinstall, safe local-data cleanup, and checks against what the application recreated.',
 						'The investigation separated safe endpoint remediation from areas that needed to remain untouched.'
 					]
@@ -158,7 +158,7 @@ export const packageRedesignContent: HighlightContent = {
 				{
 					type: 'paragraph',
 					className: 'doc-summary',
-					text: 'The PowerShell script fixed individual endpoints. I used the results to identify a separate problem in the SAP installation package. I used GitHub Copilot in VS Code to help repair the package and validated the repair on a test device.'
+					text: 'The remediation script fixed individual endpoints. I used the results to identify a separate problem in the enterprise application installation package. I used AI-assisted coding to help repair the package and validated the repair on a test device.'
 				}
 			]
 		},
@@ -306,12 +306,12 @@ export const websitePublicationContent: HighlightContent = {
 				{
 					type: 'paragraph',
 					className: 'doc-summary',
-					text: 'The website is a static SvelteKit professional publication surface. It publishes selected public profile, resume, evidence, and machine-readable material without relying on a live application backend.'
+					text: 'The website is a static professional publication surface. It publishes selected public profile, resume, evidence, and machine-readable material without relying on a live application backend.'
 				},
 				{
 					type: 'list',
 					items: [
-						'Built with SvelteKit static output rather than a server-rendered runtime.',
+						'Built as pre-rendered static output rather than a server-rendered runtime.',
 						'Public pages render from committed source content and static assets.',
 						'Deployment headers define browser-facing security and cache behaviour.',
 						'Each major human route declares page identity and social preview metadata.',

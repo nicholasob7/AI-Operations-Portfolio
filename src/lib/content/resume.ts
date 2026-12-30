@@ -125,14 +125,14 @@ export const resumeBauClientSupportBullets = [
 
 export const bnzTechnicalEvidence = [
 	'Investigate device health and application deployment issues in a banking environment serving approximately 8,000 users.',
-	'Traced the packaged application deployment in Intune Management Extension logs and checked the detection rules. PowerShell returned exit code 0, but the expected completion markers were missing and the same file types still failed to open.',
+	'Traced the packaged application deployment in endpoint management logs and checked the detection rules. The remediation script returned exit code 0, but the expected completion markers were missing and the same file types still failed to open.',
 	'Documented the missing completion markers and failed test for the package owner.',
 	'Compared application dependencies and configuration across replacement devices to narrow down possible causes.'
 ];
 
 export const bnzProcessEvidence = [
 	'Support approximately 8,000 BNZ users in a heightened-security banking environment.',
-	'Compare past incidents and test AI suggestions against endpoint evidence before recording findings in ServiceNow.',
+	'Compare past incidents and test AI suggestions against endpoint evidence before recording findings in the ITSM platform.',
 	'Correlated reports from several users and recommended assessing a possible service disruption before repeating local fixes.'
 ];
 
@@ -320,8 +320,8 @@ export const technicalSkills: ResumeSkillGroup[] = [
 		id: 'identity_access',
 		title: 'Identity and access administration',
 		items: [
-			'Active Directory',
-			'Entra ID (Azure AD)',
+			'directory services',
+			'cloud identity platforms',
 			'security groups',
 			'local admin',
 			'guest accounts',
@@ -331,23 +331,23 @@ export const technicalSkills: ResumeSkillGroup[] = [
 	},
 	{
 		id: 'm365',
-		title: 'Messaging and Microsoft 365 support',
+		title: 'Messaging and cloud productivity support',
 		items: [
-			'Microsoft 365 admin center',
+			'cloud productivity administration',
 			'licensing',
-			'Exchange Online',
+			'email administration',
 			'mailbox creation',
 			'mailbox access',
 			'shared mailboxes',
 			'distribution groups',
-			'Microsoft 365 support'
+			'cloud productivity support'
 		]
 	},
 	{
 		id: 'endpoint',
 		title: 'Endpoint and device administration',
 		items: [
-			'Intune',
+			'device management platforms',
 			'hardware',
 			'compliance',
 			'Windows support',
@@ -370,7 +370,7 @@ export const technicalSkills: ResumeSkillGroup[] = [
 		id: 'network',
 		title: 'Network and connectivity troubleshooting',
 		items: [
-			'DNS issues',
+			'name resolution issues',
 			'connectivity faults',
 			'first-line network diagnosis',
 			'escalation to specialist teams'
@@ -380,9 +380,9 @@ export const technicalSkills: ResumeSkillGroup[] = [
 		id: 'service_ops',
 		title: 'Service operations and remote support',
 		items: [
-			'ServiceNow',
-			'Jira Service Management',
-			'ITSM',
+			'ITSM platforms',
+			'ticketing systems',
+			'request fulfilment',
 			'triage',
 			'incident and request handling',
 			'escalation',
@@ -436,11 +436,11 @@ export const itSupportProfessionalSummary = [
 ];
 
 export const itSupportCoreSkillLines = [
-	'Service operations: ServiceNow, Jira Service Management; ITSM, incident/request ownership, escalation, SLA handling',
-	'Microsoft administration: Microsoft 365 (M365) admin center, Intune, Entra ID (Azure AD), Exchange Online; identity, licensing, compliance, endpoint, app, messaging support',
-	'Directory/access: Active Directory; account lifecycle, local/admin/privileged/service/shared/external access, security groups',
-	'Endpoint and network support: Windows 10/11, packaged applications, DNS and connectivity',
-	'Technical tooling: remote support, knowledge bases, PowerShell scripting, Microsoft 365 Copilot, Atlassian Rovo, GitHub Copilot'
+	'Service operations: ITSM platforms, incident and request ownership, escalation, SLA handling',
+	'Cloud productivity administration: identity, licensing, compliance, endpoint, app and messaging support',
+	'Directory and access: directory services; account lifecycle, local/admin/privileged/service/shared/external access, security groups',
+	'Endpoint and network support: Windows environments, packaged applications, name resolution and connectivity',
+	'Technical tooling: remote support, knowledge bases, scripting and automation, AI assistants'
 ];
 
 export const itSupportRelevantExperience: ItSupportCompactExperienceBlock[] = [
@@ -449,10 +449,10 @@ export const itSupportRelevantExperience: ItSupportCompactExperienceBlock[] = [
 		titleWithPeriod: `${resumeCurrentEmploymentRoleLine} | ${resumeCurrentEmployment.period.display}`,
 		items: [
 			'Manage incidents and requests across Windows, Microsoft 365, identity and access in a heightened-security environment.',
-'Restored application access by checking domain connectivity, Kerberos tickets and the sign-in credentials in use.',
+'Restored application access by checking domain connectivity, authentication tickets and the sign-in credentials in use.',
 'Compared reports from several users and recommended escalation when the symptoms suggested a wider disruption.',
 'Keep users informed of specialist ownership and document completed checks so the next team can continue the investigation.',
-'Traced an application deployment through Intune detection rules and execution logs, then recorded the missing completion markers for the package owner.'
+'Traced an application deployment through endpoint management detection rules and execution logs, then recorded the missing completion markers for the package owner.'
 ]
 },
 {
@@ -460,10 +460,10 @@ stageId: 'dedicated_bau_transport',
 titleWithPeriod: `${resumePreviousEmploymentRoleLine} | ${resumePreviousEmployment.period.display}`,
 		items: [
 			resumeNttProgressionBullet,
-			'Used Atlassian Rovo in Jira Service Management to investigate support tickets.',
+			'Used AI assistants within the ITSM platform to investigate support tickets.',
 			'Supported users in a 5,000+ user enterprise environment across shared-service support operations.',
 			'Owned incidents and service requests from diagnosis through resolution, documentation, or evidence-based escalation.',
-			'Managed identity, access, and account lifecycle work across Active Directory and Microsoft administration surfaces.',
+			'Managed identity, access, and account lifecycle work across directory and Microsoft administration surfaces.',
 			'Linked related requests and updated tickets in bulk to reduce repeated work.'
 ]
 }
@@ -478,42 +478,42 @@ export const itSupportServiceResponsibilities = [
 export const itSupportCompactQualifications = resumeQualifications;
 
 export const technicalOperationsSummary = [
-	'I investigate how software behaves on individual devices and during deployment. I use Intune logs, PowerShell and functional tests to isolate faults and determine whether a repair works beyond the test environment.'
+	'I investigate how software behaves on individual devices and during deployment. I use endpoint management logs, scripting and functional tests to isolate faults and determine whether a repair works beyond the test environment.'
 ];
 
 export const technicalOperationsSelectedDelivery = [
 	'Reproduced a recurring application failure on a test device. Tested which files the repair could regenerate and which it had to preserve.',
-	'Built a PowerShell script that passed validation and the required approval process, then entered production for individual endpoint failures.',
+	'Built a remediation script that passed validation and the required approval process, then entered production for individual endpoint failures.',
 	'The fix failed when bundled with the installer. I compared the two execution paths and used the findings to guide the package redesign.'
 ];
 
 export const technicalOperationsScope = [
 	'Compared device health, application behaviour and deployment logs to distinguish local faults from installation package defects.',
-	'Handled privileged access requests for administrator, shared and external accounts across Active Directory and Microsoft 365.',
+	'Handled privileged access requests for administrator, shared and external accounts across directory services and Microsoft cloud services.',
 	'Linked related incidents to track recurring failures and documented which fixes support teams could apply before escalation.'
 ];
 
 export const technicalOperationsCoreSkillLines = [
-	'Endpoint management: Windows 10/11, Microsoft Intune, device compliance, performance and health monitoring',
-	'Deployment diagnostics: Intune Management Extension logs, detection rules, PowerShell, package testing and functional validation',
-	'Identity and access: Active Directory, Entra ID (Azure AD), Kerberos, privileged access, Microsoft 365 and Exchange Online',
-	'Service operations: ServiceNow, Jira Service Management, incident investigation, technical documentation and escalation',
-	'AI tools: Microsoft 365 Copilot, Atlassian Rovo and GitHub Copilot in VS Code'
+	'Endpoint management: Windows environments, device compliance, performance and health monitoring',
+	'Deployment diagnostics: management agent logs, detection rules, scripting, package testing and functional validation',
+	'Identity and access: directory services, cloud identity, authentication, privileged access and messaging administration',
+	'Service operations: ITSM platforms, incident investigation, technical documentation and escalation',
+	'AI tools: enterprise AI assistants and AI-assisted coding tools'
 ];
 
 export const technicalOperationsSupportingFoundation = [
 	'Supported a 5,000+ user environment across shared enterprise services.',
-	'Used GitHub Copilot in VS Code to repair an SAP installation package and validated the package on a test device.'
+	'Used AI-assisted coding tools to repair an enterprise application installation package and validated the package on a test device.'
 ];
 
 export const technicalOperationsCompactQualifications = resumeQualifications;
 
 export const aiProcessSummary = [
-	'I design AI-assisted workflows for incident investigation and technical review, and I coordinate AI agents in my own projects. I structure prompts around known facts, open questions and completed checks, define what a successful result must demonstrate and verify its output against the original evidence. I also built the SvelteKit and TypeScript site that generates this résumé and a machine-readable profile from shared records.'
+	'I design AI-assisted workflows for incident investigation and technical review, and I coordinate AI agents in my own projects. I structure prompts around known facts, open questions and completed checks, define what a successful result must demonstrate and verify its output against the original evidence. I also built the web application that generates this résumé and a machine-readable profile from shared records.'
 ];
 
 export const aiPortfolioDelivery = [
-	'Built a SvelteKit and TypeScript site that generates three role-specific résumés and a machine-readable profile from shared records.',
+	'Built the web application that generates three role-specific résumés and a machine-readable profile from shared records.',
 	'Check each PDF against its source, verify the one-page layout and compare the file with the website build.'
 ];
 
@@ -524,7 +524,7 @@ export const aiProcessSelfDirectedWork = [
 
 export const aiProcessWorkflowImprovement = [
 	'Linked related incidents and used bulk updates to track recurring issues across tickets.',
-	'Combined AI-assisted research with controlled testing to develop a PowerShell fix for individual endpoints. The script passed the required approval process and entered production.',
+	'Combined AI-assisted research with controlled testing to develop a remediation script for individual endpoints. The script passed the required approval process and entered production.',
 	'Turned the tested procedure into guidance that my manager endorsed for other support teams.'
 ];
 
@@ -532,8 +532,8 @@ export const aiProcessMethodLines = [
 	'Investigation: incident comparison, structured prompting, hypothesis testing and verification against logs and user reports',
 	'Process improvement: ticket linkage, bulk updates, reusable troubleshooting guidance and escalation criteria',
 	'AI coordination: task definition, independent review, version control and output verification',
-	'Technical tools: PowerShell, Intune, ServiceNow, Jira Service Management, Git, SvelteKit and TypeScript',
-	'AI platforms used include Microsoft 365 Copilot, Atlassian Rovo and GitHub Copilot in VS Code'
+	'Technical tools: scripting and automation, endpoint management, ITSM platforms, version control and web development',
+	'AI platforms used include enterprise AI assistants and AI-assisted coding tools'
 ];
 
 export const aiProcessProfessionalDevelopment = [
